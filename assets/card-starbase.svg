@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 487" width="580" height="487" role="img" aria-label="Starbase Vision Attendance: Face-recognition attendance for four businesses in Dhaka. A camera worker matches faces against stored embeddings and syncs attendance events to the company ERP.">
+<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0.5" y="0.5" width="579" height="486" rx="14" fill="#0B0D14" stroke="#262C40"/>
+<rect x="24" y="0" width="532" height="2" fill="url(#edge)"/>
+<rect x="1" y="3" width="578" height="148" rx="12" fill="#121624"/>
+<rect x="1" y="140" width="578" height="11" fill="#121624"/>
+<line x1="0" y1="151" x2="580" y2="151" stroke="#262C40"/>
+<text x="22" y="34" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#8D93A8" text-anchor="start">How it works</text>
+<rect x="22" y="48" width="124" height="58" rx="8" fill="#181D2E" stroke="#262C40" stroke-width="1"/>
+<text x="84.0" y="73.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ECEAF4" text-anchor="middle">Camera</text>
+<text x="84.0" y="92.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#8D93A8" text-anchor="middle">webcam worker</text>
+<rect x="160" y="48" width="124" height="58" rx="8" fill="#181D2E" stroke="#262C40" stroke-width="1"/>
+<text x="222.0" y="73.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ECEAF4" text-anchor="middle">Embed</text>
+<text x="222.0" y="92.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#8D93A8" text-anchor="middle">InsightFace</text>
+<line x1="146" y1="77" x2="158" y2="77" stroke="#8D93A8" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="298" y="48" width="124" height="58" rx="8" fill="#181D2E" stroke="#262C40" stroke-width="1"/>
+<text x="360.0" y="73.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ECEAF4" text-anchor="middle">Match</text>
+<text x="360.0" y="92.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#8D93A8" text-anchor="middle">pgvector</text>
+<line x1="284" y1="77" x2="296" y2="77" stroke="#8D93A8" stroke-width="1.2" marker-end="url(#arr)"/>
+<rect x="436" y="48" width="124" height="58" rx="8" fill="#181D2E" stroke="#A78BFA" stroke-width="1.6"/>
+<text x="498.0" y="73.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ECEAF4" text-anchor="middle">Sync</text>
+<text x="498.0" y="92.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="400" fill="#A78BFA" text-anchor="middle">ERP · HR review</text>
+<line x1="422" y1="77" x2="434" y2="77" stroke="#8D93A8" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="30" y="190" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A78BFA" text-anchor="start">Product · computer vision</text>
+<text x="29" y="224" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#ECEAF4" text-anchor="start">Starbase Vision Attendance</text>
+<text x="30" y="259" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#ECEAF4" text-anchor="start">Face-recognition attendance for four businesses in Dhaka. A camera</text>
+<text x="30" y="282" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#ECEAF4" text-anchor="start">worker matches faces against stored embeddings and syncs</text>
+<text x="30" y="305" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#ECEAF4" text-anchor="start">attendance events to the company ERP.</text>
+<circle cx="34" cy="332" r="3" fill="#67E8F9"/>
+<text x="46" y="337" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="start">InsightFace embeddings searched with pgvector</text>
+<circle cx="34" cy="354" r="3" fill="#67E8F9"/>
+<text x="46" y="359" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="start">Borderline matches routed to an HR review queue</text>
+<circle cx="34" cy="376" r="3" fill="#67E8F9"/>
+<text x="46" y="381" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="start">Runs on a laptop CPU and webcam; GPU optional</text>
+<circle cx="34" cy="398" r="3" fill="#67E8F9"/>
+<text x="46" y="403" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="start">FastAPI service with an ERP webhook sync worker</text>
+<line x1="30" y1="433" x2="550" y2="433" stroke="#262C40"/>
+<text x="30" y="461" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="start">InsightFace · pgvector · FastAPI · Redis · React</text>
+</svg>
