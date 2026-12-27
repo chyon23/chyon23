@@ -7,9 +7,7 @@
   <a href="#research">Research</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#selected-work">Selected work</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#tools">Tools</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#background">Background</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#contact">Contact</a>
 </p>
 
-I'm a Computer Science graduate from American International University–Bangladesh with a focus on data science. My thesis asks how much of a night's sleep structure can be read from a wristband alone. Outside research I build data-heavy software for local businesses: reporting pipelines that turn messy branch spreadsheets into approved figures, and a face-recognition attendance system that runs on an ordinary laptop.
-
-I care about models that state their uncertainty, and about software that stays honest under real data.
+CS graduate from AIUB, working on machine learning for wearable sensing and data-heavy software.
 
 **Now:** taking MIS Platform from demo companies to pilots with real customers.
 
