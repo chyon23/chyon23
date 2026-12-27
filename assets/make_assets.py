@@ -117,7 +117,9 @@ def typing():
     phrases = ["Machine learning for wearable sensing", "Sleep staging from a wristband",
                "Data-heavy software for local businesses"]
     n, slot = len(phrases), 4
-    body = [f'<rect width="{W}" height="{H}" rx="28" fill="{T["bg"]}" stroke="{T["rule"]}"/>']
+    body = [f'<clipPath id="pill"><rect width="{W}" height="{H}" rx="28"/></clipPath>',
+            f'<rect width="{W}" height="{H}" rx="28" fill="{T["bg"]}" stroke="{T["rule"]}"/>',
+            '<g clip-path="url(#pill)">']  # keeps the sliding cover inside the pill on light pages
     style = [f"@keyframes show{{0%{{opacity:1}}{100 / n - 1:.1f}%{{opacity:1}}{100 / n:.1f}%,100%{{opacity:0}}}}"]
     for i, p in enumerate(phrases):
         est = len(p) * 11.2  # ~avg glyph width of 22px semibold sans
@@ -130,6 +132,7 @@ def typing():
         body.append(f'<g class="p{i}">{line}'
                     f'<g class="c{i}"><rect x="{x - 2:.0f}" y="10" width="{est + 30:.0f}" height="36" fill="{T["bg"]}"/>'
                     f'<rect x="{x - 2:.0f}" y="14" width="2.5" height="28" fill="{T["ink"]}"/></g></g>')
+    body.append("</g>")
     # static fallback under reduced motion: first phrase fully shown
     style.append("@media (prefers-reduced-motion:reduce){.p0{opacity:1}.c0 rect{display:none}}")
     return svg(W, H, "Machine learning for wearable sensing. Sleep staging from a wristband. "
