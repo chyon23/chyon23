@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Language share across public repositories: Python 65.4%, TypeScript 28.9%, PLpgSQL 2.9%, CSS 1.7%, Other 1.1%">
+<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8E98A5"/></marker></defs>
+<rect x="0.5" y="0.5" width="1199" height="149" rx="12" fill="#0F151C" stroke="#2A3542"/>
+<text x="40" y="46" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8E98A5" text-anchor="start">Code in my public repositories, by bytes</text>
+<text x="1160" y="46" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8E98A5" text-anchor="end">GitHub API · Dec 2026</text>
+<rect x="40.0" y="66" width="730.2" height="14" fill="#D98A52"/>
+<rect x="772.2" y="66" width="321.7" height="14" fill="#7FB0AC"/>
+<rect x="1096.0" y="66" width="30.0" height="14" fill="#E9E5DB"/>
+<rect x="1127.9" y="66" width="17.3" height="14" fill="#8E98A5"/>
+<rect x="1147.2" y="66" width="10.8" height="14" fill="#2A3542"/>
+<rect x="40" y="104" width="10" height="10" fill="#D98A52"/>
+<text x="58" y="114" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#E9E5DB" text-anchor="start">Python  65.4%</text>
+<rect x="178" y="104" width="10" height="10" fill="#7FB0AC"/>
+<text x="196" y="114" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#E9E5DB" text-anchor="start">TypeScript  28.9%</text>
+<rect x="348" y="104" width="10" height="10" fill="#E9E5DB"/>
+<text x="366" y="114" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#E9E5DB" text-anchor="start">PLpgSQL  2.9%</text>
+<rect x="486" y="104" width="10" height="10" fill="#8E98A5"/>
+<text x="504" y="114" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#E9E5DB" text-anchor="start">CSS  1.7%</text>
+<rect x="592" y="104" width="10" height="10" fill="#2A3542"/>
+<text x="610" y="114" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#E9E5DB" text-anchor="start">Other  1.1%</text>
+</svg>

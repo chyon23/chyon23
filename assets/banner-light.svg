@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="Chyon Adhikary: machine learning for wearable sensing, and software for business data">
+<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6573"/></marker></defs>
+<style>.line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 2.6s ease-out both}@keyframes d{from{stroke-dashoffset:1}}.rem,.u{animation:f .8s ease-out 2.2s both}@keyframes f{from{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="1199" height="469" rx="12" fill="#F7F5F0" stroke="#D9D2C5"/>
+<line x1="150.0" y1="286" x2="150.0" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="191.1" y1="286" x2="191.1" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="232.2" y1="286" x2="232.2" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="273.2" y1="286" x2="273.2" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="314.3" y1="286" x2="314.3" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="355.4" y1="286" x2="355.4" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="396.5" y1="286" x2="396.5" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="437.6" y1="286" x2="437.6" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="478.7" y1="286" x2="478.7" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="519.8" y1="286" x2="519.8" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="560.8" y1="286" x2="560.8" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="601.9" y1="286" x2="601.9" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="643.0" y1="286" x2="643.0" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="684.1" y1="286" x2="684.1" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="725.2" y1="286" x2="725.2" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="766.2" y1="286" x2="766.2" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="807.3" y1="286" x2="807.3" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="848.4" y1="286" x2="848.4" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="889.5" y1="286" x2="889.5" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="930.6" y1="286" x2="930.6" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="971.7" y1="286" x2="971.7" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="1012.8" y1="286" x2="1012.8" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="1053.8" y1="286" x2="1053.8" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="1094.9" y1="286" x2="1094.9" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="1136.0" y1="286" x2="1136.0" y2="428" stroke="#D9D2C5" stroke-opacity="0.45"/>
+<line x1="150" y1="300.0" x2="1136" y2="300.0" stroke="#D9D2C5"/>
+<text x="134" y="304.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="end">Wake</text>
+<line x1="150" y1="340.0" x2="1136" y2="340.0" stroke="#D9D2C5"/>
+<text x="134" y="344.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="end">REM</text>
+<line x1="150" y1="380.0" x2="1136" y2="380.0" stroke="#D9D2C5"/>
+<text x="134" y="384.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="end">Light</text>
+<line x1="150" y1="420.0" x2="1136" y2="420.0" stroke="#D9D2C5"/>
+<text x="134" y="424.0" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="end">Deep</text>
+<text x="150.0" y="450" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="middle">23:00</text>
+<text x="396.5" y="450" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="middle">01:00</text>
+<text x="643.0" y="450" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="middle">03:00</text>
+<text x="889.5" y="450" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="middle">05:00</text>
+<text x="1136.0" y="450" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5B6573" text-anchor="middle">07:00</text>
+<rect class="u" x="174.0" y="300.0" width="14" height="80.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="220.4" y="380.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="308.2" y="380.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="349.5" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="375.3" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="396.0" y="380.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="473.4" y="380.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="525.0" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="571.5" y="300.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="581.8" y="300.0" width="14" height="80.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="648.9" y="380.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="685.0" y="380.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="741.8" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="808.9" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="886.4" y="300.0" width="14" height="80.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="901.9" y="300.0" width="14" height="80.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="963.8" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="1046.4" y="340.0" width="14" height="40.0" fill="#B4612F" fill-opacity="0.12"/>
+<rect class="u" x="1103.2" y="300.0" width="14" height="80.0" fill="#B4612F" fill-opacity="0.12"/>
+<path class="line" pathLength="1" d="M150.0,300.0 L181.0,300.0 L181.0,380.0 L227.4,380.0 L227.4,420.0 L315.2,420.0 L315.2,380.0 L356.5,380.0 L356.5,340.0 L382.3,340.0 L382.3,380.0 L403.0,380.0 L403.0,420.0 L480.4,420.0 L480.4,380.0 L532.0,380.0 L532.0,340.0 L578.5,340.0 L578.5,300.0 L588.8,300.0 L588.8,380.0 L655.9,380.0 L655.9,420.0 L692.0,420.0 L692.0,380.0 L748.8,380.0 L748.8,340.0 L815.9,340.0 L815.9,380.0 L893.4,380.0 L893.4,300.0 L908.9,300.0 L908.9,380.0 L970.8,380.0 L970.8,340.0 L1053.4,340.0 L1053.4,380.0 L1110.2,380.0 L1110.2,300.0 L1136.0,300.0" fill="none" stroke="#17202B" stroke-width="1.8"/>
+<line class="rem" x1="356.5" y1="340.0" x2="382.3" y2="340.0" stroke="#B4612F" stroke-width="5"/>
+<line class="rem" x1="532.0" y1="340.0" x2="578.5" y2="340.0" stroke="#B4612F" stroke-width="5"/>
+<line class="rem" x1="748.8" y1="340.0" x2="815.9" y2="340.0" stroke="#B4612F" stroke-width="5"/>
+<line class="rem" x1="970.8" y1="340.0" x2="1053.4" y2="340.0" stroke="#B4612F" stroke-width="5"/>
+<text x="64" y="72" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#B4612F" text-anchor="start">github.com/chyon23</text>
+<text x="1136" y="72" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#5B6573" text-anchor="end">Dhaka, Bangladesh</text>
+<text x="60" y="166" font-family="Georgia, 'Times New Roman', serif" font-size="86" fill="#17202B" text-anchor="start">Chyon Adhikary</text>
+<text x="64" y="214" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" fill="#17202B" text-anchor="start">Machine learning for wearable sensing, and software that turns</text>
+<text x="64" y="244" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" fill="#17202B" text-anchor="start">messy business data into figures people can trust.</text>
+</svg>
