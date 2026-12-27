@@ -60,7 +60,7 @@ On-site rollout and testing of a garment production platform and a workshop poin
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=chyon23&background=0F151C&border=28323D&stroke=28323D&ring=D98A52&fire=D98A52&currStreakNum=E9E5DB&sideNums=E9E5DB&currStreakLabel=D98A52&sideLabels=8E98A5&dates=8E98A5">
-  <img src="https://streak-stats.demolab.com?user=chyon23&background=F7F5F0&border=DDD7CB&stroke=DDD7CB&ring=B4612F&fire=B4612F&currStreakNum=17202B&sideNums=17202B&currStreakLabel=B4612F&sideLabels=5B6573&dates=5B6573" width="100%" alt="GitHub contribution streak for chyon23">
+  <img src="https://streak-stats.demolab.com?user=chyon23&background=F7F5F0&border=DDD7CB&stroke=DDD7CB&ring=B4612F&fire=B4612F&currStreakNum=17202B&sideNums=17202B&currStreakLabel=B4612F&sideLabels=5B6573&dates=5B6573" width="495" alt="GitHub contribution streak for chyon23">
 </picture>
 
 ## Contact
