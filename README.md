@@ -37,11 +37,11 @@ I care about models that state their uncertainty, and about software that stays 
 
 ## Tools
 
-| | |
-|:--|:--|
-| **Machine learning** | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,pytorch,sklearn,opencv&theme=dark"><img src="https://skillicons.dev/icons?i=py,pytorch,sklearn,opencv&theme=light" height="36" alt="Python, PyTorch, scikit-learn, OpenCV"></picture><br><sub>NumPy · pandas · SciPy · Matplotlib · InsightFace · ONNX Runtime</sub> |
-| **Backend & data** | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=fastapi,postgres,redis,docker&theme=dark"><img src="https://skillicons.dev/icons?i=fastapi,postgres,redis,docker&theme=light" height="36" alt="FastAPI, PostgreSQL, Redis, Docker"></picture><br><sub>pgvector · row-level security · Excel/CSV ingestion</sub> |
-| **Frontend** | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,ts,vite,tailwind&theme=dark"><img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind&theme=light" height="36" alt="React, TypeScript, Vite, Tailwind CSS"></picture> |
+<table>
+<tr><td><b>Machine learning</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cpytorch%2Csklearn%2Copencv&theme=dark"><img src="https://skillicons.dev/icons?i=py%2Cpytorch%2Csklearn%2Copencv&theme=light" height="36" alt="Python, PyTorch, scikit-learn, OpenCV"></picture><br><sub>NumPy · pandas · SciPy · Matplotlib · InsightFace · ONNX Runtime</sub></td></tr>
+<tr><td><b>Backend & data</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=fastapi%2Cpostgres%2Credis%2Cdocker&theme=dark"><img src="https://skillicons.dev/icons?i=fastapi%2Cpostgres%2Credis%2Cdocker&theme=light" height="36" alt="FastAPI, PostgreSQL, Redis, Docker"></picture><br><sub>pgvector · row-level security · Excel/CSV ingestion</sub></td></tr>
+<tr><td><b>Frontend</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react%2Cts%2Cvite%2Ctailwind&theme=dark"><img src="https://skillicons.dev/icons?i=react%2Cts%2Cvite%2Ctailwind&theme=light" height="36" alt="React, TypeScript, Vite, Tailwind CSS"></picture></td></tr>
+</table>
 
 ## Background
 
