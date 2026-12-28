@@ -437,44 +437,26 @@ def skyline(now=None, wx=None, days=None):
     body.append("</g>")
     style = (".beacon{animation:bc 1.6s steps(1) infinite}@keyframes bc{50%{opacity:.15}}"
              ".road{animation:rd 3s linear infinite}@keyframes rd{to{stroke-dashoffset:-52}}"
-             "@keyframes east{from{transform:translateX(-80px)}to{transform:translateX(1280px)}}"
-             "@keyframes west{from{transform:translateX(1280px)}to{transform:translateX(-80px)}}")
+             "@keyframes east{from{transform:translateX(-80px)}to{transform:translateX(1280px)}}")
     return svg(W, H, f"Contribution city: {len(weeks)} weekly buildings, {sum(sums)} contributions in 12 months",
                body, style, frame=False)
 
 
 # ---- traffic on the contribution city's road
-def vehicle(kind, color, night):
-    """A vehicle facing right, wheels resting on y=0."""
-    lamp = (f'<path d="M{ {"car": 28, "cng": 25, "bus": 48}[kind]},-7 l26,-5 v10 Z" fill="#FDE68A" opacity="{0.45 * night:.2f}"/>'
-            if night else "")
-    wheels = lambda *xs: "".join(f'<circle cx="{x}" cy="-2.5" r="2.6" fill="#0B0D14"/>' for x in xs)
-    if kind == "bus":  # red city bus
-        return (lamp + f'<rect x="0" y="-19" width="48" height="16" rx="3" fill="{color}"/>'
-                + "".join(f'<rect x="{x}" y="-16" width="6" height="5" rx="1" fill="{"#FDE68A" if night > .3 else "#CFE3F7"}"/>'
-                          for x in (5, 13, 21, 29, 37))
-                + '<circle cx="47" cy="-6" r="1.4" fill="#FDE68A"/><circle cx="1" cy="-6" r="1.3" fill="#F87171"/>' + wheels(9, 39))
-    if kind == "cng":  # green three-wheeler auto-rickshaw
-        return (lamp + f'<path d="M0,-3 V-12 Q1,-17 8,-17 H19 Q24,-16 25,-8 V-3 Z" fill="{color}"/>'
-                '<rect x="9" y="-14" width="8" height="6" rx="1" fill="#0B0D14" opacity=".55"/>'
-                '<circle cx="24.5" cy="-7" r="1.4" fill="#FDE68A"/>' + wheels(5, 20))
-    return (lamp + f'<rect x="0" y="-10" width="28" height="7" rx="2.5" fill="{color}"/>'
+def car(color, night):
+    """A car facing right, wheels resting on y=0; headlight beam at night."""
+    beam = f'<path d="M28,-7 l26,-5 v10 Z" fill="#FDE68A" opacity="{0.45 * night:.2f}"/>' if night else ""
+    return (beam + f'<rect x="0" y="-10" width="28" height="7" rx="2.5" fill="{color}"/>'
             f'<path d="M6,-10 L9,-15 H19 L23,-10 Z" fill="{color}"/>'
             '<rect x="10" y="-14" width="8" height="3.5" fill="#0B0D14" opacity=".5"/>'
-            '<circle cx="27.5" cy="-6.5" r="1.4" fill="#FDE68A"/><circle cx="0.5" cy="-6.5" r="1.3" fill="#F87171"/>' + wheels(6, 22))
+            '<circle cx="27.5" cy="-6.5" r="1.4" fill="#FDE68A"/><circle cx="0.5" cy="-6.5" r="1.3" fill="#F87171"/>'
+            '<circle cx="6" cy="-2.5" r="2.6" fill="#0B0D14"/><circle cx="22" cy="-2.5" r="2.6" fill="#0B0D14"/>')
 
 
 def traffic(base, night):
-    lanes = [  # (kind, colour, lane, seconds, start offset): a few vehicles, unhurried
-        ("car", T["cyan"], 0, 50, 0), ("cng", "#22A55A", 0, 50, 25), ("bus", "#DC2626", 1, 64, 30),  # same lane, same speed: no overtaking through each other
-    ]
-    out = []
-    for kind, color, lane, secs, off in lanes:
-        y = base + (10 if lane == 0 else 24)
-        flip = "" if lane == 0 else ' transform="scale(-1,1)"'
-        out.append(f'<g style="animation:{"east" if lane == 0 else "west"} {secs}s linear -{off}s infinite">'
-                   f'<g transform="translate(0,{y})"><g{flip}>{vehicle(kind, color, night)}</g></g></g>')
-    return out
+    # two cars in one lane, same slow speed, half a loop apart: a new car about every 50 s
+    return [f'<g style="animation:east 100s linear -{off}s infinite"><g transform="translate(0,{base + 18})">{car(c, night)}</g></g>'
+            for c, off in [(T["cyan"], 0), (T["amber"], 50)]]
 
 
 # ---------------------------------------------------------------- river footer (live)
