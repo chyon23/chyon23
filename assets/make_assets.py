@@ -86,7 +86,6 @@ SKIES = {  # sky top, middle, horizon; far hills, near hills
     "dusk":  ["#1F2A5C", "#E8603C", "#FFB070", "#4A2C5E", "#1B1530"],
     "day":   ["#2F7BD9", "#7DB8F0", "#CFE8FA", "#4F7FA8", "#1E3A54"],
 }
-BN_FONT = "'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Bangla Sangam MN', sans-serif"
 
 
 def mix(a, b, f):
@@ -148,9 +147,9 @@ def moon_path(cx, cy, r, p):
 
 
 # ---- Bangla calendar (Bangladesh, revised 2019: first six months 31 days, Falgun 29 or 30)
-BN_MONTHS = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"]
-BN_SEASONS = ["গ্রীষ্ম", "বর্ষা", "শরৎ", "হেমন্ত", "শীত", "বসন্ত"]
-BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+BN_MONTHS = ["Boishakh", "Joishtho", "Asharh", "Srabon", "Bhadro", "Ashwin", "Kartik", "Ogrohayon", "Poush", "Magh",
+             "Falgun", "Choitro"]
+BN_SEASONS = ["summer", "monsoon", "autumn", "late autumn", "winter", "spring"]
 
 
 def bangla_date(d):
@@ -167,7 +166,7 @@ def bangla_date(d):
 
 def bangla_label(d):
     day, m, year = bangla_date(d)
-    return f"{str(day).translate(BN_DIGITS)} {BN_MONTHS[m]} {str(year).translate(BN_DIGITS)} · {BN_SEASONS[m // 2]}কাল", m // 2
+    return f"{day} {BN_MONTHS[m]} {year} · {BN_SEASONS[m // 2]}", m // 2
 
 
 # ---- live Dhaka weather (Open-Meteo, no key)
@@ -329,7 +328,7 @@ def banner(now=None, wx=None, days=None):
     label = mix(T["violet"], "#FFFFFF", day)
     wx_txt = f" · {kind}" if kind else ""
     body += [text(48, 56, f"~/{USER}", 14, MONO, label),
-             text(48, 82, bn, 15, BN_FONT, label),
+             text(48, 82, bn, 14, MONO, label),
              text(48, 398, "data science · machine learning · wearable sensing · software", 13, MONO, "muted"),
              text(1152, 398, f"Dhaka {now:%H:%M} · {phase}{wx_txt}", 13, MONO, "muted", "end")]
     if night and days:
