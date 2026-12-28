@@ -24,10 +24,10 @@ jobs:
       - run: python3 assets/make_assets.py --live
       - name: Publish to the sky branch
         run: |
-          mkdir out && cp assets/banner.svg assets/mascot.svg assets/finding.svg out/ && cd out
+          mkdir out && cp assets/banner.svg assets/mascot.svg assets/finding.svg assets/river.svg assets/skyline.svg out/ && cd out
           git init -q -b sky
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add banner.svg mascot.svg finding.svg
+          git add banner.svg mascot.svg finding.svg river.svg skyline.svg
           git commit -qm "Sky at $(TZ=Asia/Dhaka date +%H:%M) Dhaka"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sky

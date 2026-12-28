@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="Languages by bytes: Python 65.8%, TypeScript 28.5%, PLpgSQL 2.8%, CSS 1.7%, Other 1.1%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="Languages by bytes: Python 67.3%, TypeScript 27.3%, PLpgSQL 2.7%, CSS 1.6%, Other 1.1%">
 <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect x="0.5" y="0.5" width="579" height="299" rx="14" fill="#0B0D14" stroke="#262C40"/>
 <rect x="24" y="0" width="532" height="2" fill="url(#edge)"/>
 <text x="30" y="50" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#ECEAF4" text-anchor="start">Most used languages</text>
 <text x="30" y="72" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#8D93A8" text-anchor="start">by bytes · public repos · Dec 2026</text>
-<rect x="30.0" y="94" width="340.2" height="10" rx="3" fill="#A78BFA"/>
-<rect x="372.2" y="94" width="146.4" height="10" rx="3" fill="#67E8F9"/>
-<rect x="520.6" y="94" width="12.7" height="10" rx="3" fill="#F472B6"/>
-<rect x="535.3" y="94" width="6.8" height="10" rx="3" fill="#FBBF24"/>
-<rect x="544.1" y="94" width="3.9" height="10" rx="3" fill="#8D93A8"/>
+<rect x="30.0" y="94" width="347.9" height="10" rx="3" fill="#A78BFA"/>
+<rect x="379.9" y="94" width="139.8" height="10" rx="3" fill="#67E8F9"/>
+<rect x="521.7" y="94" width="12.3" height="10" rx="3" fill="#F472B6"/>
+<rect x="535.9" y="94" width="6.4" height="10" rx="3" fill="#FBBF24"/>
+<rect x="544.4" y="94" width="3.6" height="10" rx="3" fill="#8D93A8"/>
 <circle cx="36" cy="137" r="5" fill="#A78BFA"/>
 <text x="52" y="142" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ECEAF4" text-anchor="start">Python</text>
 <rect x="200" y="132" width="280" height="6" rx="3" fill="#181D2E"/>
-<rect x="200" y="132" width="184.3" height="6" rx="3" fill="#A78BFA"/>
-<text x="550" y="142" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">65.8%</text>
+<rect x="200" y="132" width="188.4" height="6" rx="3" fill="#A78BFA"/>
+<text x="550" y="142" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">67.3%</text>
 <circle cx="36" cy="169" r="5" fill="#67E8F9"/>
 <text x="52" y="174" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ECEAF4" text-anchor="start">TypeScript</text>
 <rect x="200" y="164" width="280" height="6" rx="3" fill="#181D2E"/>
-<rect x="200" y="164" width="79.9" height="6" rx="3" fill="#67E8F9"/>
-<text x="550" y="174" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">28.5%</text>
+<rect x="200" y="164" width="76.4" height="6" rx="3" fill="#67E8F9"/>
+<text x="550" y="174" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">27.3%</text>
 <circle cx="36" cy="201" r="5" fill="#F472B6"/>
 <text x="52" y="206" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ECEAF4" text-anchor="start">PLpgSQL</text>
 <rect x="200" y="196" width="280" height="6" rx="3" fill="#181D2E"/>
-<rect x="200" y="196" width="7.9" height="6" rx="3" fill="#F472B6"/>
-<text x="550" y="206" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">2.8%</text>
+<rect x="200" y="196" width="7.7" height="6" rx="3" fill="#F472B6"/>
+<text x="550" y="206" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">2.7%</text>
 <circle cx="36" cy="233" r="5" fill="#FBBF24"/>
 <text x="52" y="238" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ECEAF4" text-anchor="start">CSS</text>
 <rect x="200" y="228" width="280" height="6" rx="3" fill="#181D2E"/>
-<rect x="200" y="228" width="4.8" height="6" rx="3" fill="#FBBF24"/>
-<text x="550" y="238" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">1.7%</text>
+<rect x="200" y="228" width="4.5" height="6" rx="3" fill="#FBBF24"/>
+<text x="550" y="238" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">1.6%</text>
 <circle cx="36" cy="265" r="5" fill="#8D93A8"/>
 <text x="52" y="270" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#ECEAF4" text-anchor="start">Other</text>
 <rect x="200" y="260" width="280" height="6" rx="3" fill="#181D2E"/>
-<rect x="200" y="260" width="3.2" height="6" rx="3" fill="#8D93A8"/>
+<rect x="200" y="260" width="3.0" height="6" rx="3" fill="#8D93A8"/>
 <text x="550" y="270" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#8D93A8" text-anchor="end">1.1%</text>
 </svg>

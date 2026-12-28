@@ -214,15 +214,7 @@ def stage_at(frac):
 def banner(now=None, wx=None, days=None):
     now = now or datetime.now(DHAKA)
     W, H = 1200, 420
-    p, elev, phase, morning = sky_state(now)
-    kind = weather_kind(wx)
-    cover = wx["cover"] / 100 if wx else 0.3
-    top, mid, low, far, near = palette(elev, morning)
-    if kind in ("overcast", "rain", "drizzle", "thunderstorm"):  # grey the sky under heavy cloud
-        grey = 0.45 if kind == "overcast" else 0.6
-        top, mid, low = (mix(c, "#5B6478" if elev > 0 else "#1C2030", grey) for c in (top, mid, low))
-    night = min(max(-elev / 0.8, 0), 1)
-    day = min(max(elev / 0.35, 0), 1)
+    p, elev, phase, morning, kind, cover, (top, mid, low, far, near), night, day = scene(now, wx)
     rnd = random.Random(23)
     body = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
             f'<stop offset="0.65" stop-color="{mid}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
@@ -375,6 +367,229 @@ def finding(now=None):
     return svg(W, H, "Finding of the day: " + FINDINGS[i], body)
 
 
+def scene(now, wx):
+    """Everything the live scenes share: sun state, weather, colours, night and day strength."""
+    p, elev, phase, morning = sky_state(now)
+    kind = weather_kind(wx)
+    cover = wx["cover"] / 100 if wx else 0.3
+    top, mid, low, far, near = palette(elev, morning)
+    if kind in ("overcast", "rain", "drizzle", "thunderstorm"):  # grey the sky under heavy cloud
+        grey = 0.45 if kind == "overcast" else 0.6
+        top, mid, low = (mix(c, "#5B6478" if elev > 0 else "#1C2030", grey) for c in (top, mid, low))
+    night = min(max(-elev / 0.8, 0), 1)
+    day = min(max(elev / 0.35, 0), 1)
+    return p, elev, phase, morning, kind, cover, (top, mid, low, far, near), night, day
+
+
+# ---------------------------------------------------------------- contribution city (live)
+def skyline(now=None, wx=None, days=None):
+    now = now or datetime.now(DHAKA)
+    W, H = 1200, 320
+    p, elev, phase, morning, kind, cover, (top, mid, low, far, near), night, day = scene(now, wx)
+    dates = list(days)
+    weeks = [dates[max(0, i - 7):i] for i in range(len(dates), 0, -7)][::-1]
+    sums = [sum(days[d] for d in wk) for wk in weeks]
+    active = [sum(1 for d in wk if days[d]) for wk in weeks]
+    peak = max(sums) or 1
+    base, x0, x1 = 262, 40, 1160
+    bw = (x1 - x0) / len(weeks)
+    body = [f'<defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
+            f'<stop offset="1" stop-color="{low}"/></linearGradient><clipPath id="cc"><rect width="{W}" height="{H}" rx="14"/>'
+            f'</clipPath></defs><g clip-path="url(#cc)"><rect width="{W}" height="{H}" fill="url(#csky)"/>']
+    if night:
+        rs = random.Random(11)
+        body.append(f'<g opacity="{night:.2f}">' + "".join(
+            f'<circle cx="{rs.uniform(0, W):.0f}" cy="{rs.uniform(0, 150):.0f}" r="{rs.uniform(.4, 1.2):.1f}" fill="#fff" '
+            f'opacity="{rs.uniform(.2, .7):.2f}"/>' for _ in range(70)) + "</g>")
+    ink = "#FFFFFF" if day or night else T["ink"]
+    body += [text(40, 44, "Contribution city", 20, color=ink, weight=700),
+             text(40, 66, "one building per week · height = contributions · lit windows = days I pushed code",
+                  12, MONO, mix("#C9CEDB", "#F3F6FB", day))]
+    wall = mix(mix("#1A1F36", "#2B2246", 1 + min(elev, 0)), "#34496B", day)
+    for i, (wk, s, a) in enumerate(zip(weeks, sums, active)):
+        h = 22 + 160 * math.sqrt(s / peak)
+        x = x0 + i * bw + 1.5
+        w = bw - 3
+        y = base - h
+        rr = random.Random(i)
+        body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{wall}"/>')
+        if rr.random() < 0.3:  # rooftop antenna or water tank, purely decorative
+            body.append(f'<line x1="{x + w / 2:.1f}" y1="{y:.1f}" x2="{x + w / 2:.1f}" y2="{y - 9:.1f}" stroke="{wall}" stroke-width="1.5"/>')
+        if s == peak and s:
+            body.append(f'<circle class="beacon" cx="{x + w / 2:.1f}" cy="{y - 4:.1f}" r="2.6" fill="#F87171"/>')
+        lit_share = a / 7
+        for wy in range(int(y + 6), int(base - 5), 8):
+            for wx_ in (x + 3, x + w / 2 - 1.5, x + w - 6):
+                lit = a and rr.random() < lit_share + 0.12
+                col = T["amber"] if lit and night > 0.3 else (mix("#3A4057", "#9FB4D3", day) if not lit else "#FDE68A")
+                op = 1 if lit else 0.55
+                body.append(f'<rect x="{wx_:.1f}" y="{wy}" width="3" height="4" fill="{col}" opacity="{op}"/>')
+    body += [f'<rect x="0" y="{base}" width="{W}" height="{H - base}" fill="{near}"/>',
+             f'<line x1="0" y1="{base + 12}" x2="{W}" y2="{base + 12}" stroke="{T["muted"]}" stroke-dasharray="14 12" '
+             f'stroke-opacity=".5" class="road"/>']
+    seen = set()
+    for i, wk in enumerate(weeks):
+        m = wk[-1].strftime("%b")
+        if m not in seen and wk[-1].day <= 7:
+            seen.add(m)
+            body.append(text(x0 + i * bw + bw / 2, H - 14, m, 11, MONO, "muted", "middle"))
+    body.append("</g>")
+    style = (".beacon{animation:bc 1.6s steps(1) infinite}@keyframes bc{50%{opacity:.15}}"
+             ".road{animation:rd 3s linear infinite}@keyframes rd{to{stroke-dashoffset:-52}}")
+    return svg(W, H, f"Contribution city: {len(weeks)} weekly buildings, {sum(sums)} contributions in 12 months",
+               body, style, frame=False)
+
+
+# ---------------------------------------------------------------- river footer (live)
+def river(now=None, wx=None):
+    now = now or datetime.now(DHAKA)
+    W, H = 1200, 250
+    p, elev, phase, morning, kind, cover, (top, mid, low, far, near), night, day = scene(now, wx)
+    water_top, water_low = mix(low, "#0B0D14", .35), mix(top, "#05060A", .45)
+    body = [f'<defs><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mid}"/>'
+            f'<stop offset="1" stop-color="{low}"/></linearGradient>'
+            f'<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{water_top}"/>'
+            f'<stop offset="1" stop-color="{water_low}"/></linearGradient>'
+            f'<clipPath id="rc"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs>',
+            f'<g clip-path="url(#rc)"><rect width="{W}" height="110" fill="url(#rsky)"/>',
+            f'<path d="M0,70 C200,40 330,78 520,56 S860,34 1000,62 S1140,52 1200,58 L1200,112 L0,112 Z" fill="{far}"/>',
+            f'<path d="M0,100 C240,86 420,104 640,94 S1000,86 1200,98 L1200,114 L0,114 Z" fill="{near}"/>']
+    for px, s in [(150, 1), (210, .8), (930, 1.1), (1010, .85)]:  # palms on the bank
+        tx, ty = px + 14 * s, 96 - 46 * s
+        body.append(f'<g stroke="{near}" fill="none" stroke-linecap="round"><path d="M{px},98 Q{px + 4 * s:.0f},{98 - 26 * s:.0f} '
+                    f'{tx:.0f},{ty:.0f}" stroke-width="{3 * s:.1f}"/>' +
+                    "".join(f'<path d="M{tx:.0f},{ty:.0f} q{dx * s:.0f},{dy * s:.0f} {ex * s:.0f},{ey * s:.0f}" stroke-width="{2.2 * s:.1f}"/>'
+                            for dx, dy, ex, ey in [(-12, -8, -24, 4), (12, -10, 24, 2), (-6, -12, -16, -16), (8, -12, 18, -14), (-2, 4, -14, 14)])
+                    + "</g>")
+    body.append(f'<rect x="0" y="112" width="{W}" height="{H - 112}" fill="url(#water)"/>')
+    if night:  # moon reflection
+        mx, col, op = 960, "#EDE9FE", 0.6 * night * math.sin(math.pi * moon_phase(now)) + 0.1
+    elif elev > -0.35:
+        mx = 80 + (p if p is not None else (0 if morning else 1)) * 1040
+        col, op = mix("#FF7A30", "#FFF6CC", elev / 0.6), 0.7
+    else:
+        mx = None
+    if mx is not None:
+        if kind in ("overcast", "rain", "drizzle", "thunderstorm", "fog"):
+            op *= 1 - 0.7 * cover
+        for k in range(9):
+            y = 124 + k * 12
+            w = 70 - k * 6
+            body.append(f'<line class="shim" style="animation-delay:-{k * .35:.2f}s" x1="{mx - w / 2:.0f}" y1="{y}" '
+                        f'x2="{mx + w / 2:.0f}" y2="{y}" stroke="{col}" stroke-width="3" stroke-linecap="round" opacity="{op:.2f}"/>')
+    rr = random.Random(4)
+    for _ in range(26):
+        x, y = rr.uniform(0, W), rr.uniform(120, H - 10)
+        body.append(f'<line class="rip" style="animation-delay:-{rr.uniform(0, 6):.1f}s" x1="{x:.0f}" y1="{y:.0f}" '
+                    f'x2="{x + rr.uniform(14, 40):.0f}" y2="{y:.0f}" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1.2"/>')
+    hull = mix("#0B0D14", "#1E293B", day)
+    body.append(f'<g class="boat" fill="{hull}" stroke="{hull}">'
+                '<path d="M0,0 Q60,24 124,0 L114,-7 Q60,12 10,-7 Z" stroke-width="1"/>'
+                '<path d="M34,-5 Q58,-30 84,-5 Z" stroke-width="1"/>'
+                '<circle cx="104" cy="-32" r="4.5" stroke="none"/>'
+                '<path d="M104,-28 L104,-8 M104,-20 L116,-12" fill="none" stroke-width="3" stroke-linecap="round"/>'
+                '<path d="M118,-52 L96,26" fill="none" stroke-width="2"/>'
+                + (f'<g opacity="{night:.2f}" stroke="none"><circle cx="30" cy="-12" r="16" fill="{T["amber"]}" opacity=".35" '
+                   f'filter="url(#glow)"/><circle cx="30" cy="-12" r="4" fill="#FDE68A"/>'
+                   f'<rect x="22" y="10" width="16" height="2" fill="#FDE68A" opacity=".45"/>'
+                   f'<rect x="25" y="16" width="10" height="2" fill="#FDE68A" opacity=".3"/></g>' if night else "")
+                + '</g>')  # a lantern keeps the boat visible at night
+    if kind in ("fog", "haze"):
+        body.append(f'<rect width="{W}" height="{H}" fill="#E5E7EB" opacity="{0.35 if kind == "fog" else 0.2}"/>')
+    if kind in ("rain", "drizzle", "thunderstorm"):
+        rd = random.Random(9)
+        body.append('<g stroke="#DCE6F5" stroke-opacity=".5" stroke-width="1.2">')
+        for _ in range(60):
+            x, y = rd.uniform(0, W + 40), rd.uniform(-H, 0)
+            body.append(f'<line class="drop" style="animation-delay:-{rd.uniform(0, 1):.2f}s" x1="{x:.0f}" y1="{y:.0f}" '
+                        f'x2="{x - 5:.0f}" y2="{y + 14:.0f}"/>')
+        body.append("</g>")
+    body.append("</g>")
+    style = (".shim{animation:sm 2.8s ease-in-out infinite alternate}@keyframes sm{to{opacity:.15;transform:translateX(6px)}}"
+             ".rip{animation:rp 6s ease-in-out infinite alternate}@keyframes rp{to{transform:translateX(24px);opacity:.3}}"
+             ".boat{animation:bt 70s ease-in-out infinite alternate}@keyframes bt{from{transform:translate(140px,170px)}"
+             "50%{transform:translate(560px,174px) rotate(1deg)}to{transform:translate(960px,170px)}}"
+             ".drop{animation:dp 1s linear infinite}@keyframes dp{to{transform:translate(-30px,300px)}}")
+    return svg(W, H, f"A boat drifting on a river under the {phase} sky in Dhaka", body, style, frame=False)
+
+
+# ---------------------------------------------------------------- static extras
+def divider():
+    W, H = 1200, 34
+    glyph = "M546,20 L566,20 L566,8 L584,8 L584,26 L604,26 L604,14 L622,14 L622,20 L654,20"
+    return svg(W, H, "", [
+        f'<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{T["violet"]}" stop-opacity="0"/>'
+        f'<stop offset="1" stop-color="{T["violet"]}" stop-opacity=".7"/></linearGradient>'
+        f'<linearGradient id="fade2" x1="1" x2="0"><stop offset="0" stop-color="{T["cyan"]}" stop-opacity="0"/>'
+        f'<stop offset="1" stop-color="{T["cyan"]}" stop-opacity=".7"/></linearGradient></defs>',
+        '<line x1="40" y1="20" x2="530" y2="20" stroke="url(#fade)" stroke-width="1.5"/>',
+        '<line x1="670" y1="20" x2="1160" y2="20" stroke="url(#fade2)" stroke-width="1.5"/>',
+        f'<path d="{glyph}" fill="none" stroke="url(#edge)" stroke-width="2" filter="url(#glow)"/>'], frame=False)
+
+
+def timeline():
+    W, H = 1200, 210
+    nodes = [("Degree", "BSc in CSE, AIUB", "focus on data science"),
+             ("Research", "TCSeq-Net thesis", "wearable sleep staging"),
+             ("Sep 2026 – Jan 2027", "Intern, Datasys Limited", "QA and operations, Dhaka"),
+             ("Now", "MIS Platform", "moving to customer pilots")]
+    body = [text(40, 40, "Journey", 13, MONO, "violet"),
+            '<line x1="120" y1="104" x2="1080" y2="104" stroke="url(#edge)" stroke-width="2"/>']
+    for i, (k, t_, s) in enumerate(nodes):
+        x = 150 + i * 300
+        last = i == len(nodes) - 1
+        if last:
+            body.append(f'<circle class="pulse" cx="{x}" cy="104" r="14" fill="{T["cyan"]}" opacity=".35"/>')
+        body += [f'<circle cx="{x}" cy="104" r="8" fill="{T["cyan"] if last else T["bg"]}" stroke="{T["cyan"] if last else T["violet"]}" '
+                 f'stroke-width="2.5" filter="url(#glow)"/>',
+                 text(x, 80, k, 12, MONO, "cyan" if last else "muted", "middle"),
+                 text(x, 140, t_, 17, anchor="middle", weight=700),
+                 text(x, 162, s, 13, color="muted", anchor="middle")]
+    style = (".pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.2s ease-out infinite}"
+             "@keyframes pl{from{transform:scale(.6);opacity:.6}to{transform:scale(1.7);opacity:0}}")
+    return svg(W, H, "Journey: BSc in CSE at AIUB; TCSeq-Net thesis; intern at Datasys Limited, Sep 2026 to Jan 2027; "
+               "now MIS Platform pilots", body, style)
+
+
+TOOL_RINGS = [("ML and research", ["py", "pytorch", "sklearn", "opencv", "latex"], 140, 60),
+              ("backend, data and web", ["fastapi", "postgres", "redis", "docker", "react", "ts", "vite", "tailwind",
+                                         "git", "github"], 235, 90)]
+
+
+def tool_icon(name, prefix):
+    # skillicons.dev icons (MIT); ids are prefixed so gradients from different icons never collide
+    s = fetch(f"https://skillicons.dev/icons?i={name}&theme=dark", raw=True).strip()
+    s = re.sub(r'id="([^"]+)"', rf'id="{prefix}\1"', s)
+    s = re.sub(r'url\(#([^)]+)\)', rf'url(#{prefix}\1)', s)
+    s = re.sub(r'href="#([^"]+)"', rf'href="#{prefix}\1"', s)
+    return re.sub(r'^<svg width="[^"]+" height="[^"]+"', '<svg x="-23" y="-23" width="46" height="46"', s, count=1)
+
+
+def tools():
+    W, H, cx, cy = 1200, 560, 600, 286
+    body = [f'<circle cx="{cx}" cy="{cy}" r="60" fill="{T["violet"]}" opacity=".25" filter="url(#glow)"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="44" fill="{T["panel2"]}" stroke="url(#edge)" stroke-width="2"/>',
+            text(cx, cy + 5, f"~/{USER}", 13, MONO, "violet", "middle")]
+    style = []
+    for r_i, (label, names, r, secs) in enumerate(TOOL_RINGS):
+        body.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{T["rule"]}" stroke-dasharray="4 8"/>')
+        body.append(f'<g class="ring{r_i}">')
+        for k, n in enumerate(names):
+            a = 2 * math.pi * k / len(names) - math.pi / 2
+            body.append(f'<g transform="translate({cx + r * math.cos(a):.1f},{cy + r * math.sin(a):.1f})">'
+                        f'<g class="up{r_i}">{tool_icon(n, f"t{r_i}{k}_")}</g></g>')
+        body.append("</g>")
+        d = "" if r_i % 2 == 0 else " reverse"
+        style.append(f".ring{r_i}{{transform-origin:{cx}px {cy}px;animation:spin {secs}s linear infinite{d}}}"
+                     f".up{r_i}{{transform-box:fill-box;transform-origin:center;animation:spin {secs}s linear infinite"
+                     f"{' reverse' if not d else ''}}}")
+    style.append("@keyframes spin{to{transform:rotate(360deg)}}")
+    body += [text(40, H - 30, "inner ring: machine learning and research", 12, MONO, "violet"),
+             text(1160, H - 30, "outer ring: backend, data and web", 12, MONO, "cyan", "end")]
+    names = ", ".join(n for _, ns, _, _ in TOOL_RINGS for n in ns)
+    return svg(W, H, f"Tools in orbit: {names}", body, "".join(style))
+
+
 def selftest():
     import xml.dom.minidom
     day0 = datetime(2026, 12, 28, tzinfo=DHAKA)
@@ -399,6 +614,10 @@ def selftest():
         t = day0 + timedelta(minutes=m)
         xml.dom.minidom.parseString(banner(t, wxs[m // 30 % len(wxs)], days))
         xml.dom.minidom.parseString(mascot(t, days))
+        xml.dom.minidom.parseString(skyline(t, wxs[m // 30 % len(wxs)], days))
+        xml.dom.minidom.parseString(river(t, wxs[m // 30 % len(wxs)]))
+    xml.dom.minidom.parseString(divider())
+    xml.dom.minidom.parseString(timeline())
     for d in range(len(FINDINGS)):
         xml.dom.minidom.parseString(finding(day0 + timedelta(d)))
     print("selftest ok")
@@ -721,15 +940,19 @@ if __name__ == "__main__":
     except Exception as e:  # the sky still draws without the constellation
         print("contributions unavailable:", e)
         live_days = None
-    (OUT / "banner.svg").write_text(banner(wx=weather(), days=live_days), encoding="utf-8")
+    (OUT / "banner.svg").write_text(banner(wx=(wx_now := weather()), days=live_days), encoding="utf-8")
     (OUT / "mascot.svg").write_text(mascot(days=live_days), encoding="utf-8")
     (OUT / "finding.svg").write_text(finding(), encoding="utf-8")
+    live_wx = wx_now
+    (OUT / "river.svg").write_text(river(wx=live_wx), encoding="utf-8")
+    if live_days:
+        (OUT / "skyline.svg").write_text(skyline(wx=live_wx, days=live_days), encoding="utf-8")
     if "--live" in sys.argv:
         sys.exit()
     days = contributions()
     langs, repos = languages_data()
     assert langs, "no language data from GitHub API"
-    assets = {"typing": typing(), "moon": moon(), "card-tcseqnet": research(),
+    assets = {"divider": divider(), "timeline": timeline(), "tools": tools(), "typing": typing(), "moon": moon(), "card-tcseqnet": research(),
               "stats": stats_card(days, repos, langs), "languages": languages_card(langs), "activity": activity(days)}
     need = max(project(600, **c)[1] for c in PROJECTS.values()) + 84  # equal heights for the pair
     assets.update({name: project(need, **c)[0] for name, c in PROJECTS.items()})

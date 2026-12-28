@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Original artwork: the sky over Dhaka at 17:49 (sunset · overcast) above a neon sleep hypnogram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Original artwork: the sky over Dhaka at 18:08 (night · overcast) above a neon sleep hypnogram">
 <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <style>.line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 3s ease-out both}@keyframes d{from{stroke-dashoffset:1}}.rem{animation:f 1s ease-out 2.6s both}@keyframes f{from{opacity:0}}.tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}.drift{animation:dr 40s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(30px)}}.shoot{opacity:0;animation:sh 11s linear 3s infinite}@keyframes sh{0%{opacity:0;transform:translate(180px,40px)}1%{opacity:1}7%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}.birds{animation:bd 28s linear infinite}@keyframes bd{from{transform:translate(-80px,170px)}to{transform:translate(1280px,120px)}}.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2s ease-out infinite}@keyframes pl{from{transform:scale(.6);opacity:.6}to{transform:scale(1.8);opacity:0}}.drop{animation:dp 1.2s linear infinite}@keyframes dp{to{transform:translate(-40px,480px)}}.flash{opacity:0;animation:fl 9s infinite}@keyframes fl{0%,90%,94%,100%{opacity:0}91%,93%{opacity:.5}}.petal{animation:pt 12s linear infinite}@keyframes pt{to{transform:translate(-120px,440px) rotate(540deg)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#181D34"/><stop offset="0.65" stop-color="#582F38"/><stop offset="1" stop-color="#5B463C"/></linearGradient><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5E7EB" stop-opacity="0"/><stop offset="1" stop-color="#E5E7EB" stop-opacity=".85"/></linearGradient><linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="r"><rect width="1200" height="420" rx="14"/></clipPath></defs>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141829"/><stop offset="0.65" stop-color="#3B2438"/><stop offset="1" stop-color="#392F2F"/></linearGradient><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5E7EB" stop-opacity="0"/><stop offset="1" stop-color="#E5E7EB" stop-opacity=".85"/></linearGradient><linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="r"><rect width="1200" height="420" rx="14"/></clipPath></defs>
 <g clip-path="url(#r)"><rect width="1200" height="420" fill="url(#sky)"/>
-<g opacity="0.11">
+<g opacity="0.18">
 <circle cx="1110" cy="275" r="1.1" fill="#fff" opacity="0.36" class="tw" style="animation-delay:0.4s"/>
 <circle cx="508" cy="154" r="0.5" fill="#fff" opacity="0.22"/>
 <circle cx="533" cy="64" r="0.8" fill="#fff" opacity="0.16"/>
@@ -107,12 +107,12 @@
 <circle cx="1128.2" cy="124.5" r="3.4" fill="#FFFFFF" filter="url(#glow)"/>
 <circle cx="1134.1" cy="39.9" r="2.9" fill="#FFFFFF" filter="url(#glow)"/>
 <circle cx="1137.0" cy="116.0" r="3.2" fill="#FFFFFF" filter="url(#glow)"/>
-<circle cx="1140.0" cy="135.1" r="3.4" fill="#FFFFFF" filter="url(#glow)"/>
+<circle cx="1140.0" cy="135.1" r="3.5" fill="#FFFFFF" filter="url(#glow)"/>
 <line class="shoot" x1="0" y1="0" x2="90" y2="28" stroke="url(#trail)" stroke-width="2" stroke-linecap="round"/>
 <circle cx="960" cy="118" r="95" fill="#A78BFA" opacity="0.31" filter="url(#haze)"/>
 <circle cx="960" cy="118" r="54" fill="#EDE9FE" opacity=".08"/>
-<path d="M960,64 A54,54 0 0 0 960,172 A33.10,54 0 0 0 960,64 Z" fill="#EDE9FE"/></g>
-<g fill="#9D8989" opacity="0.55" filter="url(#soft)" class="drift">
+<path d="M960,64 A54,54 0 0 0 960,172 A32.98,54 0 0 0 960,64 Z" fill="#EDE9FE"/></g>
+<g fill="#675F69" opacity="0.55" filter="url(#soft)" class="drift">
 <ellipse cx="210" cy="90" rx="70" ry="16"/><ellipse cx="185" cy="78" rx="38" ry="18"/><ellipse cx="232" cy="81" rx="30" ry="14"/>
 <ellipse cx="560" cy="60" rx="56" ry="13"/><ellipse cx="540" cy="50" rx="30" ry="14"/><ellipse cx="578" cy="53" rx="24" ry="11"/>
 <ellipse cx="840" cy="120" rx="80" ry="18"/><ellipse cx="811" cy="106" rx="44" ry="21"/><ellipse cx="865" cy="110" rx="34" ry="16"/>
@@ -122,17 +122,17 @@
 <ellipse cx="60" cy="150" rx="60" ry="14"/><ellipse cx="39" cy="140" rx="32" ry="15"/><ellipse cx="79" cy="142" rx="26" ry="12"/>
 <ellipse cx="1000" cy="160" rx="70" ry="16"/><ellipse cx="975" cy="148" rx="38" ry="18"/><ellipse cx="1022" cy="151" rx="30" ry="14"/>
 </g>
-<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="#311F4A"/>
+<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="#24183F"/>
 <path class="line" pathLength="1" d="M60.0,180.0 L93.9,180.0 L93.9,260.0 L144.8,260.0 L144.8,300.0 L240.9,300.0 L240.9,260.0 L286.2,260.0 L286.2,220.0 L314.5,220.0 L314.5,260.0 L337.1,260.0 L337.1,300.0 L421.9,300.0 L421.9,260.0 L478.4,260.0 L478.4,220.0 L529.3,220.0 L529.3,180.0 L540.6,180.0 L540.6,260.0 L614.1,260.0 L614.1,300.0 L653.7,300.0 L653.7,260.0 L715.9,260.0 L715.9,220.0 L789.4,220.0 L789.4,260.0 L874.2,260.0 L874.2,180.0 L891.2,180.0 L891.2,260.0 L959.1,260.0 L959.1,220.0 L1049.5,220.0 L1049.5,260.0 L1111.7,260.0 L1111.7,180.0 L1140.0,180.0" fill="none" stroke="#A78BFA" stroke-width="2.2" filter="url(#glow)"/>
 <line class="rem" x1="286.2" y1="220.0" x2="314.5" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <line class="rem" x1="478.4" y1="220.0" x2="529.3" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <line class="rem" x1="715.9" y1="220.0" x2="789.4" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <line class="rem" x1="959.1" y1="220.0" x2="1049.5" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
-<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="#141123"/>
+<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="#100F1C"/>
 <text x="48" y="56" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#A78BFA" text-anchor="start">~/chyon23</text>
 <text x="48" y="82" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#A78BFA" text-anchor="start">28 December 2026 · winter</text>
 <text x="48" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="start">data science · machine learning · wearable sensing · software</text>
-<text x="1152" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="end">Dhaka 17:49 · sunset · overcast</text>
+<text x="1152" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="end">Dhaka 18:08 · night · overcast</text>
 <text x="1152" y="376" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#8D93A8" text-anchor="end">stars: days I pushed code</text>
 </g>
 </svg>
