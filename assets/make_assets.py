@@ -465,9 +465,8 @@ def vehicle(kind, color, night):
 
 
 def traffic(base, night):
-    lanes = [  # (kind, colour, lane, seconds, start offset)
-        ("car", T["cyan"], 0, 14, 0), ("cng", "#22A55A", 0, 24, 9), ("bus", "#DC2626", 0, 30, 21), ("car", T["amber"], 0, 17, 5),
-        ("car", T["pink"], 1, 15, 3), ("cng", "#22A55A", 1, 26, 15), ("car", T["violet"], 1, 19, 11), ("bus", "#DC2626", 1, 34, 27),
+    lanes = [  # (kind, colour, lane, seconds, start offset): a few vehicles, unhurried
+        ("car", T["cyan"], 0, 50, 0), ("cng", "#22A55A", 0, 50, 25), ("bus", "#DC2626", 1, 64, 30),  # same lane, same speed: no overtaking through each other
     ]
     out = []
     for kind, color, lane, secs, off in lanes:
