@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Night sky over a neon sleep hypnogram, original artwork">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Original artwork: the sky over Dhaka at 17:28 (sunset) above a neon sleep hypnogram">
 <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>.line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 3s ease-out both}@keyframes d{from{stroke-dashoffset:1}}.rem{animation:f 1s ease-out 2.6s both}@keyframes f{from{opacity:0}}.tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06070D"/><stop offset="0.65" stop-color="#1A1240"/><stop offset="1" stop-color="#0B0D14"/></linearGradient><filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter><mask id="cres"><rect width="1200" height="420" fill="#fff"/><circle cx="986" cy="98" r="50" fill="#000"/></mask><clipPath id="r"><rect width="1200" height="420" rx="14"/></clipPath></defs>
+<style>.line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 3s ease-out both}@keyframes d{from{stroke-dashoffset:1}}.rem{animation:f 1s ease-out 2.6s both}@keyframes f{from{opacity:0}}.tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}.drift{animation:dr 40s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(30px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B244E"/><stop offset="0.65" stop-color="#C3523D"/><stop offset="1" stop-color="#D39360"/></linearGradient><filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter><mask id="cres"><rect width="1200" height="420" fill="#fff"/><circle cx="986" cy="98" r="50" fill="#000"/></mask><clipPath id="r"><rect width="1200" height="420" rx="14"/></clipPath></defs>
 <g clip-path="url(#r)"><rect width="1200" height="420" fill="url(#sky)"/>
+<g opacity="0.22">
 <circle cx="1110" cy="275" r="1.6" fill="#fff" opacity="0.61" class="tw" style="animation-delay:0.4s"/>
 <circle cx="508" cy="154" r="0.7" fill="#fff" opacity="0.37"/>
 <circle cx="533" cy="64" r="1.0" fill="#fff" opacity="0.26"/>
@@ -154,16 +155,18 @@
 <circle cx="1012" cy="203" r="0.9" fill="#fff" opacity="0.83"/>
 <circle cx="747" cy="91" r="1.4" fill="#fff" opacity="0.38"/>
 <circle cx="960" cy="118" r="95" fill="#A78BFA" opacity="0.35" filter="url(#haze)"/>
-<circle cx="960" cy="118" r="54" fill="#EDE9FE" mask="url(#cres)"/>
-<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="#141033"/>
+<circle cx="960" cy="118" r="54" fill="#EDE9FE" mask="url(#cres)"/></g>
+<circle cx="1120" cy="319" r="120" fill="#FF7A30" opacity="0.43" filter="url(#haze)"/>
+<circle cx="1120" cy="319" r="34" fill="#FF7A30"/>
+<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="#402756"/>
 <path class="line" pathLength="1" d="M60.0,180.0 L93.9,180.0 L93.9,260.0 L144.8,260.0 L144.8,300.0 L240.9,300.0 L240.9,260.0 L286.2,260.0 L286.2,220.0 L314.5,220.0 L314.5,260.0 L337.1,260.0 L337.1,300.0 L421.9,300.0 L421.9,260.0 L478.4,260.0 L478.4,220.0 L529.3,220.0 L529.3,180.0 L540.6,180.0 L540.6,260.0 L614.1,260.0 L614.1,300.0 L653.7,300.0 L653.7,260.0 L715.9,260.0 L715.9,220.0 L789.4,220.0 L789.4,260.0 L874.2,260.0 L874.2,180.0 L891.2,180.0 L891.2,260.0 L959.1,260.0 L959.1,220.0 L1049.5,220.0 L1049.5,260.0 L1111.7,260.0 L1111.7,180.0 L1140.0,180.0" fill="none" stroke="#A78BFA" stroke-width="2.2" filter="url(#glow)"/>
 <line class="rem" x1="286.2" y1="220.0" x2="314.5" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <line class="rem" x1="478.4" y1="220.0" x2="529.3" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <line class="rem" x1="715.9" y1="220.0" x2="789.4" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <line class="rem" x1="959.1" y1="220.0" x2="1049.5" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
-<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="#0B0D14"/>
+<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="#18142B"/>
 <text x="48" y="56" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#A78BFA" text-anchor="start">~/chyon23</text>
 <text x="48" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="start">data science · machine learning · wearable sensing · software</text>
-<text x="1152" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="end">23:00 → 07:00, one night, staged</text>
+<text x="1152" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="end">Dhaka 17:28 · sunset</text>
 </g>
 </svg>

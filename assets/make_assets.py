@@ -1,9 +1,16 @@
-"""Builds the profile SVGs (dark neon theme). Run: python assets/make_assets.py  (needs network: GitHub data)"""
+"""Builds the profile SVGs (dark neon theme).
+
+  python assets/make_assets.py            all assets (needs network: GitHub data)
+  python assets/make_assets.py --banner   only the time-of-day banner (used by the hourly workflow)
+  python assets/make_assets.py --selftest check the sky logic
+"""
 import json
+import math
 import random
+import sys
 import re
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as esc
 
@@ -70,23 +77,96 @@ def arrow(x1, y1, x2, y2):
     return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{T["muted"]}" stroke-width="1.2" marker-end="url(#arr)"/>'
 
 
-# ---------------------------------------------------------------- banner art
-def banner():
+# ---------------------------------------------------------------- banner art (follows the time of day in Dhaka)
+DHAKA = timezone(timedelta(hours=6))  # no DST in Bangladesh
+LAT, LON = 23.81, 90.41
+SKIES = {  # sky top, middle, horizon; far hills, near hills
+    "night": ["#06070D", "#1A1240", "#0B0D14", "#141033", "#0B0D14"],
+    "dawn":  ["#2B3270", "#F29A86", "#FFD9A8", "#5A3A6E", "#1B1530"],
+    "dusk":  ["#1F2A5C", "#E8603C", "#FFB070", "#4A2C5E", "#1B1530"],
+    "day":   ["#2F7BD9", "#7DB8F0", "#CFE8FA", "#4F7FA8", "#1E3A54"],
+}
+
+
+def mix(a, b, f):
+    f = min(max(f, 0), 1)
+    ca, cb = (int(a[i:i + 2], 16) for i in (1, 3, 5)), (int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(x + (y - x) * f):02X}" for x, y in zip(ca, cb))
+
+
+def sun_times(d):
+    """Approximate sunrise and sunset in Dhaka local hours (within ~15 min; ignores the equation of time)."""
+    decl = math.radians(-23.44 * math.cos(2 * math.pi * (d.timetuple().tm_yday + 10) / 365))
+    half = math.degrees(math.acos(-math.tan(math.radians(LAT)) * math.tan(decl))) / 15
+    noon = 12 + (90 - LON) * 4 / 60  # Dhaka sits 0.4 deg east of the UTC+6 meridian
+    return noon - half, noon + half
+
+
+def sky_state(now):
+    """Sun position on its arc (0..1, None at night), elevation (-1 night .. 0 horizon .. 1 high noon), phase name."""
+    t = now.hour + now.minute / 60
+    rise, sset = sun_times(now.date())
+    noon = (rise + sset) / 2
+    if rise <= t <= sset:
+        p = (t - rise) / (sset - rise)
+        elev = math.sin(math.pi * p)
+    else:
+        p = None
+        gap = min((rise - t) % 24, (t - sset) % 24)  # hours to the nearest sunrise or sunset
+        elev = -min(gap / 1.25, 1)
+    if elev < -0.6:
+        phase = "night"
+    elif elev < 0.3:
+        phase = "sunrise" if t < noon else "sunset"
+    else:
+        phase = "morning" if t < noon - 1.5 else "noon" if t < noon + 1.5 else "afternoon"
+    return p, elev, phase, t < noon
+
+
+def palette(elev, morning):
+    gold = SKIES["dawn" if morning else "dusk"]
+    if elev <= 0:
+        return [mix(n, g, 1 + elev) for n, g in zip(SKIES["night"], gold)]
+    return [mix(g, d, elev / 0.45) for g, d in zip(gold, SKIES["day"])]
+
+
+def banner(now=None):
+    now = now or datetime.now(DHAKA)
     W, H = 1200, 420
+    p, elev, phase, morning = sky_state(now)
+    top, mid, low, far, near = palette(elev, morning)
+    night = min(max(-elev / 0.8, 0), 1)  # stars and moon
+    day = min(max(elev / 0.35, 0), 1)    # clouds, pale line
     rnd = random.Random(23)
-    body = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06070D"/>'
-            f'<stop offset="0.65" stop-color="#1A1240"/><stop offset="1" stop-color="#0B0D14"/></linearGradient>'
+    body = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
+            f'<stop offset="0.65" stop-color="{mid}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
             f'<filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>'
+            f'<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>'
             f'<mask id="cres"><rect width="{W}" height="{H}" fill="#fff"/><circle cx="986" cy="98" r="50" fill="#000"/></mask>'
             f'<clipPath id="r"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs>',
             f'<g clip-path="url(#r)"><rect width="{W}" height="{H}" fill="url(#sky)"/>']
-    for i in range(150):
-        x, y, r = rnd.uniform(0, W), rnd.uniform(0, 290), rnd.uniform(0.5, 1.7)
-        tw = f' class="tw" style="animation-delay:{rnd.uniform(0, 5):.1f}s"' if i % 9 == 0 else ""
-        body.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" opacity="{rnd.uniform(.25, .85):.2f}"{tw}/>')
-    body += [f'<circle cx="960" cy="118" r="95" fill="{T["violet"]}" opacity="0.35" filter="url(#haze)"/>',
-             f'<circle cx="960" cy="118" r="54" fill="#EDE9FE" mask="url(#cres)"/>',
-             '<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="#141033"/>']
+    if night:
+        body.append(f'<g opacity="{night:.2f}">')
+        for i in range(150):
+            x, y, r = rnd.uniform(0, W), rnd.uniform(0, 290), rnd.uniform(0.5, 1.7)
+            tw = f' class="tw" style="animation-delay:{rnd.uniform(0, 5):.1f}s"' if i % 9 == 0 else ""
+            body.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" opacity="{rnd.uniform(.25, .85):.2f}"{tw}/>')
+        body += [f'<circle cx="960" cy="118" r="95" fill="{T["violet"]}" opacity="0.35" filter="url(#haze)"/>',
+                 '<circle cx="960" cy="118" r="54" fill="#EDE9FE" mask="url(#cres)"/></g>']
+    if elev > -0.35:  # sun, also just below the horizon so its glow lingers at dawn and dusk
+        x = 80 + (p if p is not None else (0 if morning else 1)) * 1040
+        y = 282 - elev * 205
+        core = mix("#FF7A30", "#FFF6CC", elev / 0.6)
+        body += [f'<circle cx="{x:.0f}" cy="{y:.0f}" r="120" fill="{core}" opacity="{0.55 * (1 - night):.2f}" filter="url(#haze)"/>',
+                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="34" fill="{core}"/>']
+    if day:
+        body.append(f'<g fill="#FFFFFF" opacity="{0.8 * day:.2f}" filter="url(#soft)" class="drift">')
+        for cx, cy, s in [(210, 90, 1), (560, 60, .8), (840, 120, 1.15), (1080, 70, .7)]:
+            body.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{70 * s:.0f}" ry="{16 * s:.0f}"/>'
+                        f'<ellipse cx="{cx - 25 * s:.0f}" cy="{cy - 12 * s:.0f}" rx="{38 * s:.0f}" ry="{18 * s:.0f}"/>'
+                        f'<ellipse cx="{cx + 22 * s:.0f}" cy="{cy - 9 * s:.0f}" rx="{30 * s:.0f}" ry="{14 * s:.0f}"/>')
+        body.append("</g>")
+    body.append(f'<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="{far}"/>')
     x0, y0, w, h = 60, 180, 1080, 120
     lvl = lambda s: y0 + s * h / 3
     total = sum(m for m, _ in NIGHT)
@@ -98,17 +178,35 @@ def banner():
             rem.append((x, x2, lvl(s)))
         x = x2
     d = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
-    body.append(f'<path class="line" pathLength="1" d="{d}" fill="none" stroke="{T["violet"]}" stroke-width="2.2" filter="url(#glow)"/>')
+    body.append(f'<path class="line" pathLength="1" d="{d}" fill="none" stroke="{mix(T["violet"], "#FFFFFF", day * .8)}" '
+                f'stroke-width="2.2" filter="url(#glow)"/>')
     for a, b, y in rem:
         body.append(f'<line class="rem" x1="{a:.1f}" y1="{y}" x2="{b:.1f}" y2="{y}" stroke="{T["pink"]}" stroke-width="4.5" filter="url(#glow)"/>')
-    body += ['<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="#0B0D14"/>',
-             text(48, 56, f"~/{USER}", 14, MONO, "violet"),
+    label = mix(T["violet"], "#FFFFFF", day)
+    body += [f'<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="{near}"/>',
+             text(48, 56, f"~/{USER}", 14, MONO, label),
              text(48, 398, "data science · machine learning · wearable sensing · software", 13, MONO, "muted"),
-             text(1152, 398, "23:00 → 07:00, one night, staged", 13, MONO, "muted", "end"), "</g>"]
+             text(1152, 398, f"Dhaka {now:%H:%M} · {phase}", 13, MONO, "muted", "end"), "</g>"]
     style = (".line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 3s ease-out both}@keyframes d{from{stroke-dashoffset:1}}"
              ".rem{animation:f 1s ease-out 2.6s both}@keyframes f{from{opacity:0}}"
-             ".tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}")
-    return svg(W, H, "Night sky over a neon sleep hypnogram, original artwork", body, style, frame=False)
+             ".tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}"
+             ".drift{animation:dr 40s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(30px)}}")
+    return svg(W, H, f"Original artwork: the sky over Dhaka at {now:%H:%M} ({phase}) above a neon sleep hypnogram",
+               body, style, frame=False)
+
+
+def selftest():
+    import xml.dom.minidom
+    day0 = datetime(2026, 12, 28, tzinfo=DHAKA)
+    rise, sset = sun_times(day0.date())
+    assert 6 < rise < 7 and 17 < sset < 18, (rise, sset)  # Dhaka in late December: ~6:40 and ~17:20
+    assert sky_state(day0.replace(hour=0))[2] == "night"
+    assert sky_state(day0.replace(hour=12))[2] == "noon" and sky_state(day0.replace(hour=12))[1] > 0.95
+    assert sky_state(day0.replace(hour=6, minute=50))[2] == "sunrise"
+    assert sky_state(day0.replace(hour=17, minute=10))[2] == "sunset"
+    for m in range(0, 24 * 60, 30):
+        xml.dom.minidom.parseString(banner(day0 + timedelta(minutes=m)))
+    print("selftest ok")
 
 
 # ---------------------------------------------------------------- typing line
@@ -369,10 +467,16 @@ def activity(days):
 
 
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        selftest()
+        sys.exit()
+    (OUT / "banner.svg").write_text(banner(), encoding="utf-8")
+    if "--banner" in sys.argv:
+        sys.exit()
     days = contributions()
     langs, repos = languages_data()
     assert langs, "no language data from GitHub API"
-    assets = {"banner": banner(), "typing": typing(), "moon": moon(), "card-tcseqnet": research(),
+    assets = {"typing": typing(), "moon": moon(), "card-tcseqnet": research(),
               "stats": stats_card(days, repos, langs), "languages": languages_card(langs), "activity": activity(days)}
     need = max(project(600, **c)[1] for c in PROJECTS.values()) + 84  # equal heights for the pair
     assets.update({name: project(need, **c)[0] for name, c in PROJECTS.items()})
