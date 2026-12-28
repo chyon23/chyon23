@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Original artwork: a crescent moon over a neon sleep hypnogram">
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner.svg?sanitize=true" width="100%" alt="Original artwork: the sky over Dhaka at the current time of day, above a neon sleep hypnogram">
 
 <h2 align="center">Hi, I'm Chyon Adhikary</h2>
 
