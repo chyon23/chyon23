@@ -13,6 +13,8 @@
   <a href="#languages-and-tools">Tools</a>
 </p>
 
+<img src="assets/divider.svg" width="100%" alt="">
+
 ## About me
 
 <img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/mascot.svg?sanitize=true" width="190" align="right" alt="Original mascot: a sun by day and a sleeping moon at night, following the time in Dhaka">
@@ -26,6 +28,10 @@
 
 <br clear="right">
 
+<img src="assets/timeline.svg" width="100%" alt="Journey: BSc in CSE at AIUB; TCSeq-Net thesis; intern at Datasys Limited, Sep 2026 to Jan 2027; now MIS Platform pilots">
+
+<img src="assets/divider.svg" width="100%" alt="">
+
 ## Research
 
 <img src="assets/card-tcseqnet.svg" width="100%" alt="TCSeq-Net: sleep staging from wrist accelerometry and heart rate. Macro-F1 0.628 over 43 subjects; 66.6% accuracy when the 30% least certain epochs are deferred. Architecture: residual 1D CNN encoders, cross-modal attention, Bi-GRU + Transformer, evidential Dirichlet head.">
@@ -34,12 +40,16 @@
 
 **Interests:** wearable and physiological sensing · multimodal sequence models · uncertainty estimation and selective prediction · personalisation from few labelled nights
 
+<img src="assets/divider.svg" width="100%" alt="">
+
 ## Selected work
 
 <p>
 <a href="https://github.com/chyon23/MIS-Platform"><img src="assets/card-mis.svg" width="49%" alt="MIS Platform: validated daily reporting for multi-branch businesses"></a>
 <a href="https://github.com/chyon23/Starbase-CAM"><img src="assets/card-starbase.svg" width="49%" alt="Starbase Vision Attendance: face-recognition attendance with ERP sync"></a>
 </p>
+
+<img src="assets/divider.svg" width="100%" alt="">
 
 ## Stats
 
@@ -48,15 +58,15 @@
 <img src="assets/languages.svg" width="49%" alt="Most used languages across public repositories">
 </p>
 
-<img src="assets/activity.svg" width="100%" alt="Daily contributions over the last 12 months">
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/skyline.svg?sanitize=true" width="100%" alt="Contribution city: one building per week, height is contributions, lit windows are days with pushed code">
+
+<img src="assets/divider.svg" width="100%" alt="">
 
 ## Languages and tools
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py%2Cpytorch%2Csklearn%2Copencv%2Cfastapi%2Cpostgres%2Credis%2Cdocker%2Creact%2Cts%2Cvite%2Ctailwind%2Cgit%2Cgithub%2Clatex&perline=8&theme=dark" alt="Python, PyTorch, scikit-learn, OpenCV, FastAPI, PostgreSQL, Redis, Docker, React, TypeScript, Vite, Tailwind CSS, Git, GitHub, LaTeX">
-</p>
+<img src="assets/tools.svg" width="100%" alt="Tools in orbit. Inner ring: Python, PyTorch, scikit-learn, OpenCV, LaTeX. Outer ring: FastAPI, PostgreSQL, Redis, Docker, React, TypeScript, Vite, Tailwind CSS, Git, GitHub.">
 <p align="center"><sub>Also: NumPy · pandas · SciPy · Matplotlib · InsightFace · ONNX Runtime · pgvector</sub></p>
 
----
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.svg?sanitize=true" width="100%" alt="A boat drifting on a river under the current Dhaka sky">
 
 <p align="center"><sub>Reach me through an issue on any of my repositories · artwork and cards drawn in SVG, stats generated from public GitHub data</sub></p>
