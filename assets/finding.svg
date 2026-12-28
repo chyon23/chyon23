@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128" role="img" aria-label="Finding of the day: It beat a CNN+BiLSTM baseline (macro-F1 0.528) with p = 1.1 × 10⁻¹².">
+<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="0.5" y="0.5" width="1199" height="127" rx="14" fill="#0B0D14" stroke="#262C40"/>
+<rect x="24" y="0" width="1152" height="2" fill="url(#edge)"/>
+<text x="40" y="44" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#A78BFA" text-anchor="start">Finding of the day · TCSeq-Net</text>
+<text x="1160" y="44" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="end">2 / 7</text>
+<text x="40" y="80" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#ECEAF4" text-anchor="start">It beat a CNN+BiLSTM baseline (macro-F1 0.528) with p = 1.1 × 10⁻¹².</text>
+</svg>

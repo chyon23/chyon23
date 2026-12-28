@@ -1,7 +1,7 @@
 """Builds the profile SVGs (dark neon theme).
 
   python assets/make_assets.py            all assets (needs network: GitHub data)
-  python assets/make_assets.py --banner   only the time-of-day banner (used by the hourly workflow)
+  python assets/make_assets.py --live     only the live sky: banner, mascot, finding (used by the workflow)
   python assets/make_assets.py --selftest check the sky logic
 """
 import json
@@ -86,6 +86,7 @@ SKIES = {  # sky top, middle, horizon; far hills, near hills
     "dusk":  ["#1F2A5C", "#E8603C", "#FFB070", "#4A2C5E", "#1B1530"],
     "day":   ["#2F7BD9", "#7DB8F0", "#CFE8FA", "#4F7FA8", "#1E3A54"],
 }
+BN_FONT = "'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Bangla Sangam MN', sans-serif"
 
 
 def mix(a, b, f):
@@ -130,43 +131,160 @@ def palette(elev, morning):
     return [mix(g, d, elev / 0.45) for g, d in zip(gold, SKIES["day"])]
 
 
-def banner(now=None):
+# ---- moon phase
+def moon_phase(now):
+    """0 = new moon, 0.5 = full moon (mean synodic month from the 2000-01-06 18:14 UTC new moon)."""
+    ref = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
+    return ((now - ref).total_seconds() / 86400 / 29.530588853) % 1
+
+
+def moon_path(cx, cy, r, p):
+    """Lit part of the moon as seen from the northern hemisphere: waxing lit on the right."""
+    k = math.cos(2 * math.pi * p)
+    waxing, crescent = p < 0.5, k > 0
+    rx = abs(k) * r
+    return (f"M{cx},{cy - r} A{r},{r} 0 0 {1 if waxing else 0} {cx},{cy + r} "
+            f"A{rx:.2f},{r} 0 0 {int(waxing != crescent)} {cx},{cy - r} Z")
+
+
+# ---- Bangla calendar (Bangladesh, revised 2019: first six months 31 days, Falgun 29 or 30)
+BN_MONTHS = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"]
+BN_SEASONS = ["গ্রীষ্ম", "বর্ষা", "শরৎ", "হেমন্ত", "শীত", "বসন্ত"]
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+def bangla_date(d):
+    year = d.year if (d.month, d.day) >= (4, 14) else d.year - 1
+    n = (d - date(year, 4, 14)).days
+    leap = (year + 1) % 4 == 0 and ((year + 1) % 100 != 0 or (year + 1) % 400 == 0)  # Falgun falls in year+1
+    lengths = [31] * 6 + [30] * 4 + [30 if leap else 29, 30]
+    m = 0
+    while n >= lengths[m]:
+        n -= lengths[m]
+        m += 1
+    return n + 1, m, year - 593
+
+
+def bangla_label(d):
+    day, m, year = bangla_date(d)
+    return f"{str(day).translate(BN_DIGITS)} {BN_MONTHS[m]} {str(year).translate(BN_DIGITS)} · {BN_SEASONS[m // 2]}কাল", m // 2
+
+
+# ---- live Dhaka weather (Open-Meteo, no key)
+def weather():
+    try:
+        w = fetch(f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
+                  "&current=weather_code,cloud_cover,visibility&timezone=Asia%2FDhaka")["current"]
+        return dict(code=int(w["weather_code"]), cover=float(w["cloud_cover"]), vis=float(w["visibility"]))
+    except Exception as e:  # a weather outage must never block the sky
+        print("weather unavailable:", e)
+        return None
+
+
+def weather_kind(wx):
+    if not wx:
+        return None
+    c = wx["code"]
+    if c >= 95:
+        return "thunderstorm"
+    if 61 <= c <= 67 or 80 <= c <= 82:
+        return "rain"
+    if 51 <= c <= 57:
+        return "drizzle"
+    if c in (45, 48):
+        return "fog"
+    if wx["vis"] < 3000:
+        return "haze"
+    return "overcast" if wx["cover"] >= 80 else "partly cloudy" if wx["cover"] >= 25 else "clear"
+
+
+CLOUDS = [(210, 90, 1), (560, 60, .8), (840, 120, 1.15), (1080, 70, .7), (380, 140, .9), (700, 30, .75),
+          (60, 150, .85), (1000, 160, 1)]
+
+
+def stage_at(frac):
+    total = sum(m for m, _ in NIGHT)
+    acc = 0
+    for m, s in NIGHT:
+        acc += m
+        if acc >= frac * total:
+            return s
+    return NIGHT[-1][1]
+
+
+def banner(now=None, wx=None, days=None):
     now = now or datetime.now(DHAKA)
     W, H = 1200, 420
     p, elev, phase, morning = sky_state(now)
+    kind = weather_kind(wx)
+    cover = wx["cover"] / 100 if wx else 0.3
     top, mid, low, far, near = palette(elev, morning)
-    night = min(max(-elev / 0.8, 0), 1)  # stars and moon
-    day = min(max(elev / 0.35, 0), 1)    # clouds, pale line
+    if kind in ("overcast", "rain", "drizzle", "thunderstorm"):  # grey the sky under heavy cloud
+        grey = 0.45 if kind == "overcast" else 0.6
+        top, mid, low = (mix(c, "#5B6478" if elev > 0 else "#1C2030", grey) for c in (top, mid, low))
+    night = min(max(-elev / 0.8, 0), 1)
+    day = min(max(elev / 0.35, 0), 1)
     rnd = random.Random(23)
     body = [f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
             f'<stop offset="0.65" stop-color="{mid}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
+            f'<linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5E7EB" stop-opacity="0"/>'
+            f'<stop offset="1" stop-color="#E5E7EB" stop-opacity=".85"/></linearGradient>'
+            f'<linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset="1" stop-color="#fff"/></linearGradient>'
             f'<filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>'
             f'<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>'
-            f'<mask id="cres"><rect width="{W}" height="{H}" fill="#fff"/><circle cx="986" cy="98" r="50" fill="#000"/></mask>'
             f'<clipPath id="r"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs>',
             f'<g clip-path="url(#r)"><rect width="{W}" height="{H}" fill="url(#sky)"/>']
     if night:
-        body.append(f'<g opacity="{night:.2f}">')
-        for i in range(150):
-            x, y, r = rnd.uniform(0, W), rnd.uniform(0, 290), rnd.uniform(0.5, 1.7)
+        body.append(f'<g opacity="{night * (1 - 0.8 * cover if kind else 1):.2f}">')
+        for i in range(90):  # faint background stars
+            x, y, r = rnd.uniform(0, W), rnd.uniform(0, 290), rnd.uniform(0.4, 1.2)
             tw = f' class="tw" style="animation-delay:{rnd.uniform(0, 5):.1f}s"' if i % 9 == 0 else ""
-            body.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" opacity="{rnd.uniform(.25, .85):.2f}"{tw}/>')
-        body += [f'<circle cx="960" cy="118" r="95" fill="{T["violet"]}" opacity="0.35" filter="url(#haze)"/>',
-                 '<circle cx="960" cy="118" r="54" fill="#EDE9FE" mask="url(#cres)"/></g>']
+            body.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" opacity="{rnd.uniform(.15, .5):.2f}"{tw}/>')
+        if days:  # constellation: one star per day with contributions, streaks joined by lines
+            dates = list(days)
+            pos = {}
+            for i, d in enumerate(dates):
+                if days[d]:
+                    pos[d] = (60 + i * 1080 / (len(dates) - 1), random.Random(d.toordinal()).uniform(28, 230))
+            for d, (x, y) in pos.items():
+                nxt = pos.get(d + timedelta(1))
+                if nxt:
+                    body.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{nxt[0]:.1f}" y2="{nxt[1]:.1f}" '
+                                f'stroke="{T["violet"]}" stroke-opacity=".55" stroke-width="1"/>')
+            top_day = max(days, key=days.get)
+            for d, (x, y) in pos.items():
+                r = 1.4 + math.sqrt(min(days[d], 30)) * 0.55
+                col = T["cyan"] if d == top_day else "#FFFFFF"
+                body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{col}" filter="url(#glow)"/>')
+        body.append('<line class="shoot" x1="0" y1="0" x2="90" y2="28" stroke="url(#trail)" stroke-width="2" stroke-linecap="round"/>')
+        mp = moon_phase(now)
+        body += [f'<circle cx="960" cy="118" r="95" fill="{T["violet"]}" opacity="{0.35 * math.sin(math.pi * mp):.2f}" filter="url(#haze)"/>',
+                 '<circle cx="960" cy="118" r="54" fill="#EDE9FE" opacity=".08"/>',
+                 f'<path d="{moon_path(960, 118, 54, mp)}" fill="#EDE9FE"/></g>']
     if elev > -0.35:  # sun, also just below the horizon so its glow lingers at dawn and dusk
         x = 80 + (p if p is not None else (0 if morning else 1)) * 1040
         y = 282 - elev * 205
         core = mix("#FF7A30", "#FFF6CC", elev / 0.6)
-        body += [f'<circle cx="{x:.0f}" cy="{y:.0f}" r="120" fill="{core}" opacity="{0.55 * (1 - night):.2f}" filter="url(#haze)"/>',
-                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="34" fill="{core}"/>']
-    if day:
-        body.append(f'<g fill="#FFFFFF" opacity="{0.8 * day:.2f}" filter="url(#soft)" class="drift">')
-        for cx, cy, s in [(210, 90, 1), (560, 60, .8), (840, 120, 1.15), (1080, 70, .7)]:
+        dim = 1 - 0.7 * cover if kind in ("overcast", "rain", "drizzle", "thunderstorm", "fog") else 1
+        body += [f'<g opacity="{dim:.2f}"><circle cx="{x:.0f}" cy="{y:.0f}" r="120" fill="{core}" '
+                 f'opacity="{0.55 * (1 - night):.2f}" filter="url(#haze)"/>',
+                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="34" fill="{core}"/></g>']
+    n_clouds = round(cover * len(CLOUDS)) if kind else (4 if day else 0)
+    if n_clouds:
+        tone = mix(mix("#2A2F45", "#FFD6C2", 1 + min(elev, 0)) if elev < 0.3 else "#FFFFFF", "#9CA3AF",
+                   0.5 if kind in ("rain", "thunderstorm") else 0)
+        body.append(f'<g fill="{tone}" opacity="{0.55 + 0.3 * day:.2f}" filter="url(#soft)" class="drift">')
+        for cx, cy, s in CLOUDS[:n_clouds]:
             body.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{70 * s:.0f}" ry="{16 * s:.0f}"/>'
                         f'<ellipse cx="{cx - 25 * s:.0f}" cy="{cy - 12 * s:.0f}" rx="{38 * s:.0f}" ry="{18 * s:.0f}"/>'
                         f'<ellipse cx="{cx + 22 * s:.0f}" cy="{cy - 9 * s:.0f}" rx="{30 * s:.0f}" ry="{14 * s:.0f}"/>')
         body.append("</g>")
     body.append(f'<path d="M0,315 C150,255 260,300 380,268 S620,228 760,278 S1000,246 1200,288 L1200,420 L0,420 Z" fill="{far}"/>')
+    if phase in ("sunrise", "morning") and kind not in ("rain", "thunderstorm", "fog"):
+        body.append(f'<g class="birds" stroke="{mix("#1E1B2E", "#1E3A54", day)}" stroke-width="2" fill="none" stroke-linecap="round">'
+                    '<path d="M0,0 q7,-7 14,0 q7,-7 14,0"/><path d="M34,-14 q6,-6 12,0 q6,-6 12,0"/>'
+                    '<path d="M22,14 q5,-5 10,0 q5,-5 10,0"/></g>')
     x0, y0, w, h = 60, 180, 1080, 120
     lvl = lambda s: y0 + s * h / 3
     total = sum(m for m, _ in NIGHT)
@@ -182,17 +300,80 @@ def banner(now=None):
                 f'stroke-width="2.2" filter="url(#glow)"/>')
     for a, b, y in rem:
         body.append(f'<line class="rem" x1="{a:.1f}" y1="{y}" x2="{b:.1f}" y2="{y}" stroke="{T["pink"]}" stroke-width="4.5" filter="url(#glow)"/>')
+    t = now.hour + now.minute / 60
+    frac = ((t - 23) % 24) / 8
+    if frac <= 1:  # night: mark where "now" falls on the 23:00 → 07:00 axis
+        nx, ny = x0 + frac * w, lvl(stage_at(frac))
+        body += [f'<circle class="pulse" cx="{nx:.1f}" cy="{ny}" r="9" fill="{T["cyan"]}" opacity=".35"/>',
+                 f'<circle cx="{nx:.1f}" cy="{ny}" r="4.5" fill="{T["cyan"]}" filter="url(#glow)"/>',
+                 text(nx, ny - 16, f"now {now:%H:%M}", 12, MONO, "cyan", "middle")]
+    body.append(f'<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="{near}"/>')
+    if kind in ("fog", "haze"):
+        body.append(f'<rect x="0" y="120" width="{W}" height="{H - 120}" fill="url(#fog)" opacity="{0.75 if kind == "fog" else 0.45}"/>')
+    if kind in ("rain", "drizzle", "thunderstorm"):
+        if kind == "thunderstorm":
+            body.append(f'<rect class="flash" width="{W}" height="{H}" fill="#fff"/>')
+        rr = random.Random(7)
+        body.append('<g stroke="#DCE6F5" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round">')
+        for _ in range(40 if kind == "drizzle" else 90):
+            rx_, ry_ = rr.uniform(0, W + 60), rr.uniform(-H, 0)
+            body.append(f'<line class="drop" style="animation-delay:-{rr.uniform(0, 1.2):.2f}s" '
+                        f'x1="{rx_:.0f}" y1="{ry_:.0f}" x2="{rx_ - 6:.0f}" y2="{ry_ + 18:.0f}"/>')
+        body.append("</g>")
+    bn, season = bangla_label(now.date())
+    if season == 5:  # spring (Boshonto): a few drifting petals
+        pr = random.Random(3)
+        for _ in range(14):
+            body.append(f'<ellipse class="petal" style="animation-delay:-{pr.uniform(0, 12):.1f}s" cx="{pr.uniform(0, W):.0f}" '
+                        f'cy="-10" rx="5" ry="3" fill="{T["pink"]}" opacity=".8"/>')
     label = mix(T["violet"], "#FFFFFF", day)
-    body += [f'<path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="{near}"/>',
-             text(48, 56, f"~/{USER}", 14, MONO, label),
+    wx_txt = f" · {kind}" if kind else ""
+    body += [text(48, 56, f"~/{USER}", 14, MONO, label),
+             text(48, 82, bn, 15, BN_FONT, label),
              text(48, 398, "data science · machine learning · wearable sensing · software", 13, MONO, "muted"),
-             text(1152, 398, f"Dhaka {now:%H:%M} · {phase}", 13, MONO, "muted", "end"), "</g>"]
+             text(1152, 398, f"Dhaka {now:%H:%M} · {phase}{wx_txt}", 13, MONO, "muted", "end")]
+    if night and days:
+        body.append(text(1152, 376, "stars: days I pushed code", 12, MONO, "muted", "end"))
+    body.append("</g>")
     style = (".line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 3s ease-out both}@keyframes d{from{stroke-dashoffset:1}}"
              ".rem{animation:f 1s ease-out 2.6s both}@keyframes f{from{opacity:0}}"
              ".tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}"
-             ".drift{animation:dr 40s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(30px)}}")
-    return svg(W, H, f"Original artwork: the sky over Dhaka at {now:%H:%M} ({phase}) above a neon sleep hypnogram",
+             ".drift{animation:dr 40s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(30px)}}"
+             ".shoot{opacity:0;animation:sh 11s linear 3s infinite}"
+             "@keyframes sh{0%{opacity:0;transform:translate(180px,40px)}1%{opacity:1}"
+             "7%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}"
+             ".birds{animation:bd 28s linear infinite}@keyframes bd{from{transform:translate(-80px,170px)}"
+             "to{transform:translate(1280px,120px)}}"
+             ".pulse{transform-box:fill-box;transform-origin:center;animation:pl 2s ease-out infinite}"
+             "@keyframes pl{from{transform:scale(.6);opacity:.6}to{transform:scale(1.8);opacity:0}}"
+             ".drop{animation:dp 1.2s linear infinite}@keyframes dp{to{transform:translate(-40px,480px)}}"
+             ".flash{opacity:0;animation:fl 9s infinite}@keyframes fl{0%,90%,94%,100%{opacity:0}91%,93%{opacity:.5}}"
+             ".petal{animation:pt 12s linear infinite}@keyframes pt{to{transform:translate(-120px,440px) rotate(540deg)}}")
+    return svg(W, H, f"Original artwork: the sky over Dhaka at {now:%H:%M} ({phase}{wx_txt}) above a neon sleep hypnogram",
                body, style, frame=False)
+
+
+# ---- finding of the day (real results from the TCSeq-Net manuscript)
+FINDINGS = [
+    "TCSeq-Net reached a population macro-F1 of 0.628 over 43 subjects, subject-wise 5-fold CV.",
+    "It beat a CNN+BiLSTM baseline (macro-F1 0.528) with p = 1.1 × 10⁻¹².",
+    "Against an input-matched CNN+TCN it gained +0.021 macro-F1 and improved 31 of 43 people.",
+    "Motion and heart rate matter about equally: removing either stream drops macro-F1 to 0.574–0.581.",
+    "Calibrating on one personal night hurt on average (−0.006); three nights gave the clearest gain (+0.005, p = 0.03).",
+    "Deferring the 30% least certain epochs lifted accuracy from 61.0% to 66.6%.",
+    "The model reads 60 minutes of context and encodes local time with multi-harmonic Fourier features.",
+]
+
+
+def finding(now=None):
+    now = now or datetime.now(DHAKA)
+    i = now.date().toordinal() % len(FINDINGS)
+    W, H = 1200, 128
+    body = [text(40, 44, "Finding of the day · TCSeq-Net", 13, MONO, "violet"),
+            text(1160, 44, f"{i + 1} / {len(FINDINGS)}", 13, MONO, "muted", "end")]
+    for j, line in enumerate(wrap(FINDINGS[i], 100)):
+        body.append(text(40, 80 + j * 26, line, 19, weight=600))
+    return svg(W, H, "Finding of the day: " + FINDINGS[i], body)
 
 
 def selftest():
@@ -204,9 +385,23 @@ def selftest():
     assert sky_state(day0.replace(hour=12))[2] == "noon" and sky_state(day0.replace(hour=12))[1] > 0.95
     assert sky_state(day0.replace(hour=6, minute=50))[2] == "sunrise"
     assert sky_state(day0.replace(hour=17, minute=10))[2] == "sunset"
+    # moon: total solar eclipse new moon 2024-04-08 18:21 UTC, full moon 2024-04-23 23:49 UTC
+    assert min(moon_phase(datetime(2024, 4, 8, 18, 21, tzinfo=timezone.utc)), 1 - moon_phase(datetime(2024, 4, 8, 18, 21, tzinfo=timezone.utc))) < 0.03
+    assert abs(moon_phase(datetime(2024, 4, 23, 23, 49, tzinfo=timezone.utc)) - 0.5) < 0.03
+    # Bangla calendar: Pohela Boishakh, Victory Day (1 Poush), Ekushe (8 Falgun)
+    assert bangla_date(date(2026, 4, 14)) == (1, 0, 1433)
+    assert bangla_date(date(2025, 12, 16)) == (1, 8, 1432)
+    assert bangla_date(date(2027, 2, 21)) == (8, 10, 1433)
+    assert bangla_date(date(2027, 4, 13)) == (30, 11, 1433)
+    days = {date(2026, 1, 1) + timedelta(i): (5 if i in (300, 301, 302, 360) else 0) for i in range(365)}
+    wxs = [None] + [dict(code=c, cover=v, vis=vis) for c, v, vis in
+                    [(0, 0, 20000), (3, 95, 9000), (45, 100, 500), (63, 100, 4000), (95, 100, 3000), (2, 40, 1500)]]
     for m in range(0, 24 * 60, 30):
-        xml.dom.minidom.parseString(banner(day0 + timedelta(minutes=m)))
-        xml.dom.minidom.parseString(mascot(day0 + timedelta(minutes=m)))
+        t = day0 + timedelta(minutes=m)
+        xml.dom.minidom.parseString(banner(t, wxs[m // 30 % len(wxs)], days))
+        xml.dom.minidom.parseString(mascot(t, days))
+    for d in range(len(FINDINGS)):
+        xml.dom.minidom.parseString(finding(day0 + timedelta(d)))
     print("selftest ok")
 
 
@@ -300,9 +495,18 @@ def sun(phase, elev, morning):
                "original mascot", body, style, frame=False)
 
 
-def mascot(now=None):
-    p, elev, phase, morning = sky_state(now or datetime.now(DHAKA))
-    return moon() if phase == "night" else sun(phase, elev, morning)
+def mascot(now=None, days=None):
+    """Moon at night, sun by day; drowsy after 3 quiet days, a sparkle on days with a push."""
+    now = now or datetime.now(DHAKA)
+    p, elev, phase, morning = sky_state(now)
+    active = [d for d, c in (days or {}).items() if c]
+    idle = (now.date() - max(active)).days if active else 0
+    out = moon() if phase == "night" else sun("sunrise" if idle >= 3 and phase != "sunset" else phase, elev, morning)
+    if active and max(active) == now.date():
+        out = out.replace("</svg>", '<style>.sp{animation:sp 2.4s ease-in-out infinite}@keyframes sp{50%{opacity:.25}}</style>'
+                          f'<path class="sp" d="M44,34 L49,47 L62,52 L49,57 L44,70 L39,57 L26,52 L39,47 Z" fill="{T["cyan"]}" '
+                          'filter="url(#glow)"/></svg>')
+    return out
 
 
 # ---------------------------------------------------------------- research figure
@@ -513,9 +717,15 @@ if __name__ == "__main__":
     if "--selftest" in sys.argv:
         selftest()
         sys.exit()
-    (OUT / "banner.svg").write_text(banner(), encoding="utf-8")
-    (OUT / "mascot.svg").write_text(mascot(), encoding="utf-8")
-    if "--banner" in sys.argv:
+    try:
+        live_days = contributions()
+    except Exception as e:  # the sky still draws without the constellation
+        print("contributions unavailable:", e)
+        live_days = None
+    (OUT / "banner.svg").write_text(banner(wx=weather(), days=live_days), encoding="utf-8")
+    (OUT / "mascot.svg").write_text(mascot(days=live_days), encoding="utf-8")
+    (OUT / "finding.svg").write_text(finding(), encoding="utf-8")
+    if "--live" in sys.argv:
         sys.exit()
     days = contributions()
     langs, repos = languages_data()
