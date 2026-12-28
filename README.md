@@ -30,6 +30,8 @@
 
 <img src="assets/card-tcseqnet.svg" width="100%" alt="TCSeq-Net: sleep staging from wrist accelerometry and heart rate. Macro-F1 0.628 over 43 subjects; 66.6% accuracy when the 30% least certain epochs are deferred. Architecture: residual 1D CNN encoders, cross-modal attention, Bi-GRU + Transformer, evidential Dirichlet head.">
 
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/finding.svg?sanitize=true" width="100%" alt="A finding from the TCSeq-Net thesis, a different one each day">
+
 **Interests:** wearable and physiological sensing · multimodal sequence models · uncertainty estimation and selective prediction · personalisation from few labelled nights
 
 ## Selected work
