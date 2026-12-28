@@ -206,6 +206,7 @@ def selftest():
     assert sky_state(day0.replace(hour=17, minute=10))[2] == "sunset"
     for m in range(0, 24 * 60, 30):
         xml.dom.minidom.parseString(banner(day0 + timedelta(minutes=m)))
+        xml.dom.minidom.parseString(mascot(day0 + timedelta(minutes=m)))
     print("selftest ok")
 
 
@@ -260,6 +261,48 @@ def moon():
              ".z{animation:z 2.7s ease-in infinite}@keyframes z{0%{opacity:0;transform:translateY(8px)}"
              "30%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}")
     return svg(W, H, "A sleeping moon, original mascot", body, style, frame=False)
+
+
+def sun(phase, elev, morning):
+    """Sun mascot: yawning at sunrise, wide awake by day, eyes closed and content at sunset."""
+    W = H = 260
+    top, mid = palette(elev, morning)[:2]
+    face = mix("#FFA24C", "#FFD54A", elev / 0.5)
+    ink = "#5A2E12"
+    body = [f'<defs><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
+            f'<stop offset="1" stop-color="{mid}"/></linearGradient></defs>',
+            f'<circle cx="130" cy="130" r="124" fill="url(#bk)" stroke="{T["rule"]}"/>',
+            '<g class="spin">']
+    for k in range(12):
+        a = math.radians(k * 30)
+        x1, y1 = 130 + 84 * math.cos(a), 140 + 84 * math.sin(a)
+        x2, y2 = 130 + (104 if k % 2 else 96) * math.cos(a), 140 + (104 if k % 2 else 96) * math.sin(a)
+        body.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{face}" stroke-width="7" stroke-linecap="round"/>')
+    body += ['</g><g class="bob">',
+             f'<circle cx="130" cy="140" r="74" fill="{face}" opacity=".35" filter="url(#glow)"/>',
+             f'<circle cx="130" cy="140" r="66" fill="{face}"/>',
+             f'<ellipse cx="98" cy="160" rx="10" ry="6" fill="{T["pink"]}" opacity=".6"/>'
+             f'<ellipse cx="162" cy="160" rx="10" ry="6" fill="{T["pink"]}" opacity=".6"/>']
+    if phase == "sunrise":  # half-open, yawning
+        body += [f'<path d="M98,134 h20 M142,134 h20" stroke="{ink}" stroke-width="3.4" stroke-linecap="round"/>',
+                 f'<ellipse cx="130" cy="168" rx="8" ry="10" fill="{ink}"/>']
+    elif phase == "sunset":  # eyes closed, content
+        body += [f'<path d="M98,138 q10,-10 20,0 M142,138 q10,-10 20,0" stroke="{ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
+                 f'<path d="M116,162 q14,12 28,0" stroke="{ink}" stroke-width="3" fill="none" stroke-linecap="round"/>']
+    else:  # awake
+        body += [f'<circle cx="108" cy="134" r="7" fill="{ink}"/><circle cx="152" cy="134" r="7" fill="{ink}"/>',
+                 '<circle cx="110" cy="131" r="2.4" fill="#fff"/><circle cx="154" cy="131" r="2.4" fill="#fff"/>',
+                 f'<path d="M110,158 q20,20 40,0" stroke="{ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/>']
+    body.append("</g>")
+    style = (".spin{transform-origin:130px 140px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"
+             ".bob{animation:bob 3.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(4px)}}")
+    return svg(W, H, f"A {'sleepy' if phase == 'sunrise' else 'content' if phase == 'sunset' else 'smiling'} sun, "
+               "original mascot", body, style, frame=False)
+
+
+def mascot(now=None):
+    p, elev, phase, morning = sky_state(now or datetime.now(DHAKA))
+    return moon() if phase == "night" else sun(phase, elev, morning)
 
 
 # ---------------------------------------------------------------- research figure
@@ -471,6 +514,7 @@ if __name__ == "__main__":
         selftest()
         sys.exit()
     (OUT / "banner.svg").write_text(banner(), encoding="utf-8")
+    (OUT / "mascot.svg").write_text(mascot(), encoding="utf-8")
     if "--banner" in sys.argv:
         sys.exit()
     days = contributions()

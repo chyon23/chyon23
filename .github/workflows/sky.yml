@@ -1,6 +1,6 @@
 name: Sky
 
-# Redraws the profile banner for the current time of day in Dhaka.
+# Redraws the profile banner and mascot for the current time of day in Dhaka.
 # The banner lives alone on the `sky` branch (force-pushed, one commit) so main's history stays clean.
 on:
   schedule:
@@ -24,10 +24,10 @@ jobs:
       - run: python3 assets/make_assets.py --banner
       - name: Publish to the sky branch
         run: |
-          mkdir out && cp assets/banner.svg out/ && cd out
+          mkdir out && cp assets/banner.svg assets/mascot.svg out/ && cd out
           git init -q -b sky
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add banner.svg
+          git add banner.svg mascot.svg
           git commit -qm "Sky at $(TZ=Asia/Dhaka date +%H:%M) Dhaka"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sky
