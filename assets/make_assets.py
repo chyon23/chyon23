@@ -166,7 +166,7 @@ def bangla_date(d):
 
 def bangla_label(d):
     day, m, year = bangla_date(d)
-    return f"{day} {BN_MONTHS[m]} {year} · {BN_SEASONS[m // 2]}", m // 2
+    return f"{d.day} {d:%B %Y} · {BN_SEASONS[m // 2]}", m // 2  # English date, season by Bangla ritu
 
 
 # ---- live Dhaka weather (Open-Meteo, no key)

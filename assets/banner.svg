@@ -130,7 +130,7 @@
 <line class="rem" x1="959.1" y1="220.0" x2="1049.5" y2="220.0" stroke="#F472B6" stroke-width="4.5" filter="url(#glow)"/>
 <path d="M0,362 C180,332 300,372 460,342 S760,322 900,352 S1100,336 1200,346 L1200,420 L0,420 Z" fill="#141123"/>
 <text x="48" y="56" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#A78BFA" text-anchor="start">~/chyon23</text>
-<text x="48" y="82" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#A78BFA" text-anchor="start">13 Poush 1433 · winter</text>
+<text x="48" y="82" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#A78BFA" text-anchor="start">28 December 2026 · winter</text>
 <text x="48" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="start">data science · machine learning · wearable sensing · software</text>
 <text x="1152" y="398" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#8D93A8" text-anchor="end">Dhaka 17:49 · sunset · overcast</text>
 <text x="1152" y="376" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#8D93A8" text-anchor="end">stars: days I pushed code</text>
