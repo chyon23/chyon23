@@ -9,6 +9,7 @@ import math
 import random
 import sys
 import re
+import shutil
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -121,6 +122,12 @@ def sky_state(now):
     else:
         phase = "morning" if t < noon - 1.5 else "noon" if t < noon + 1.5 else "afternoon"
     return p, elev, phase, t < noon
+
+
+def city_photo(now):
+    """The screenshot of the 3D city that matches the hour."""
+    phase = sky_state(now)[2]
+    return OUT / f"city-{phase if phase in ('night', 'sunrise', 'sunset') else 'day'}.jpg"
 
 
 def palette(elev, morning):
@@ -762,6 +769,8 @@ def selftest():
     rise, sset = sun_times(day0.date())
     assert 6 < rise < 7 and 17 < sset < 18, (rise, sset)  # Dhaka in late December: ~6:40 and ~17:20
     assert sky_state(day0.replace(hour=0))[2] == "night"
+    shots = [city_photo(day0.replace(hour=h, minute=mi)) for h, mi in ((0, 0), (6, 45), (12, 0), (17, 20))]
+    assert [p.stem for p in shots] == ["city-night", "city-sunrise", "city-day", "city-sunset"] and all(p.exists() for p in shots)
     assert sky_state(day0.replace(hour=12))[2] == "noon" and sky_state(day0.replace(hour=12))[1] > 0.95
     assert sky_state(day0.replace(hour=6, minute=50))[2] == "sunrise"
     assert sky_state(day0.replace(hour=17, minute=10))[2] == "sunset"
@@ -1109,6 +1118,7 @@ if __name__ == "__main__":
     (OUT / "banner.svg").write_text(banner(wx=(wx_now := weather()), days=live_days), encoding="utf-8")
     (OUT / "mascot.svg").write_text(mascot(days=live_days), encoding="utf-8")
     (OUT / "finding.svg").write_text(finding(), encoding="utf-8")
+    shutil.copyfile(city_photo(datetime.now(DHAKA)), OUT / "city.jpg")
     live_wx = wx_now
     (OUT / "river.svg").write_text(river(wx=live_wx), encoding="utf-8")
     if live_days:
