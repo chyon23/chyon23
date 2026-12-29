@@ -35,7 +35,7 @@
 
 ## The city in 3D
 
-<a href="https://chyon23.github.io"><img src="assets/city-river.jpg" width="100%" alt="A 3D city seen across a river at night: rows of small buildings in front, brightly lit towers on the right, a boat with a lantern on the water. Click to open the 3D site."></a>
+<a href="https://chyon23.github.io"><img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/city.jpg" width="100%" alt="A 3D city seen across a river at the current hour in Dhaka: rows of small houses in front, towers behind, a boat on the water and a neon sleep chart in the sky. Click to open the 3D site."></a>
 
 <p align="center"><a href="https://chyon23.github.io"><b>Walk through the city in 3D →</b></a><br><sub>The front rows are my last year on GitHub: one building per day, taller and brighter on busier days. The skyline behind is scenery.</sub></p>
 
