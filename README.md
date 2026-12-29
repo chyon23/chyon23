@@ -35,9 +35,9 @@
 
 ## The city in 3D
 
-<a href="https://chyon23.github.io"><img src="assets/city-preview.jpg" width="100%" alt="The contribution city at night in 3D: lit windows, the moon over the river and the neon hypnogram. Click to open the scroll-driven 3D site."></a>
+<a href="https://chyon23.github.io"><img src="assets/city-preview.jpg" width="100%" alt="A 3D city seen across a river at night: rows of small buildings in front, brightly lit towers on the right, a boat with a lantern on the water. Click to open the 3D site."></a>
 
-<p align="center"><a href="https://chyon23.github.io"><b>Walk through my contribution city in 3D →</b></a><br><sub>One building per day of my GitHub year, under the live sky of Dhaka. Built with Three.js: procedural geometry, PBR, GPU instancing, shadows, depth of field.</sub></p>
+<p align="center"><a href="https://chyon23.github.io"><b>Walk through the city in 3D →</b></a><br><sub>The front rows are my last year on GitHub: one building per day, taller and brighter on busier days. The skyline behind is scenery.</sub></p>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
