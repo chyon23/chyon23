@@ -4,7 +4,7 @@ name: Sky
 # The banner lives alone on the `sky` branch (force-pushed, one commit) so main's history stays clean.
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "11,26,41,56 * * * *" # off the hour: GitHub drops scheduled runs when it is busiest
   workflow_dispatch:
   push:
     branches: [main]

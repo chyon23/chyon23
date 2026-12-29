@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="1200" height="34" role="img" aria-label="">
 <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity="0"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".7"/></linearGradient><linearGradient id="fade2" x1="1" x2="0"><stop offset="0" stop-color="#67E8F9" stop-opacity="0"/><stop offset="1" stop-color="#67E8F9" stop-opacity=".7"/></linearGradient></defs>
-<line x1="40" y1="20" x2="530" y2="20" stroke="url(#fade)" stroke-width="1.5"/>
-<line x1="670" y1="20" x2="1160" y2="20" stroke="url(#fade2)" stroke-width="1.5"/>
+<rect x="40" y="19" width="490" height="1.5" fill="url(#fade)"/>
+<rect x="670" y="19" width="490" height="1.5" fill="url(#fade2)"/>
 <path d="M546,20 L566,20 L566,8 L584,8 L584,26 L604,26 L604,14 L622,14 L622,20 L654,20" fill="none" stroke="url(#edge)" stroke-width="2" filter="url(#glow)"/>
 </svg>

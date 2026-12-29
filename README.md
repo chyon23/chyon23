@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner.svg?sanitize=true" width="100%" alt="Original artwork: the sky over Dhaka at the current time of day, above a neon sleep hypnogram">
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner.svg?sanitize=true" width="100%" alt="Original artwork: a palm-lined riverbank under the current Dhaka sky, with a neon sleep hypnogram">
 
 <h2 align="center">Hi, I'm Chyon Adhikary</h2>
 
@@ -76,6 +76,6 @@
 <img src="assets/tools.svg" width="100%" alt="Tools in orbit. Inner ring: Python, PyTorch, scikit-learn, OpenCV, LaTeX. Outer ring: FastAPI, PostgreSQL, Redis, Docker, React, TypeScript, Vite, Tailwind CSS, Git, GitHub.">
 <p align="center"><sub>Also: NumPy · pandas · SciPy · Matplotlib · InsightFace · ONNX Runtime · pgvector</sub></p>
 
-<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.svg?sanitize=true" width="100%" alt="A boat drifting on a river under the current Dhaka sky">
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.svg?sanitize=true" width="100%" alt="A sailing nouka on a river under the current Dhaka sky">
 
 <p align="center"><sub>Reach me through an issue on any of my repositories · artwork and cards drawn in SVG, stats generated from public GitHub data</sub></p>
