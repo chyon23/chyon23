@@ -18,7 +18,7 @@
 
 ## About me
 
-<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/mascot.svg?sanitize=true" width="190" align="right" alt="Original mascot: a sun by day and a sleeping moon at night, following the time in Dhaka">
+<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/mascot.svg?sanitize=true" width="22%" align="right" alt="Original mascot: a sun by day and a sleeping moon at night, following the time in Dhaka">
 
 - CS graduate from **American International University–Bangladesh**, focus on data science
 - Thesis: **TCSeq-Net**, sleep staging from a wristband with a confidence for every epoch
