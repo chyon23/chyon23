@@ -76,6 +76,6 @@
 <img src="assets/tools.svg" width="100%" alt="Tools in orbit. Inner ring: Python, PyTorch, scikit-learn, OpenCV, LaTeX. Outer ring: FastAPI, PostgreSQL, Redis, Docker, React, TypeScript, Vite, Tailwind CSS, Git, GitHub.">
 <p align="center"><sub>Also: NumPy · pandas · SciPy · Matplotlib · InsightFace · ONNX Runtime · pgvector</sub></p>
 
-<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.svg?sanitize=true" width="100%" alt="A sailing nouka on a river under the current Dhaka sky">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.jpg"><source type="image/avif" srcset="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.avif"><img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/river.jpg" width="100%" alt="A sailing nouka on a Bangladeshi river at the current time of day in Dhaka: palm trees, thatched stilt houses and hills reflected in the water"></picture>
 
-<p align="center"><sub>Reach me through an issue on any of my repositories · artwork and cards drawn in SVG, stats generated from public GitHub data</sub></p>
+<p align="center"><sub>Reach me through an issue on any of my repositories · artwork and cards drawn in SVG, river scenes rendered in 3D, stats generated from public GitHub data</sub></p>

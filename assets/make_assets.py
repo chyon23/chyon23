@@ -634,56 +634,19 @@ def traffic(base, night):
 
 
 # ---------------------------------------------------------------- river footer (live)
-def nouka(night, day):
-    """A sailing nouka: dark hull with upturned ends, bamboo canopy, patched sail, a lantern after dark."""
-    wood, sail = mix("#0A0B12", "#3A2418", day), mix("#3B2A4A", "#D9653B", max(day, .35))
-    return (f'<path d="M58,-6 V-112" stroke="{wood}" stroke-width="3"/><path d="M62,-108 Q112,-84 108,-26 Q84,-34 62,-30 Z" fill="{sail}"/>'
-            f'<path d="M62,-82 Q92,-72 107,-58 L108,-42 Q84,-54 62,-56 Z" fill="#FFFFFF" opacity=".16"/>'
-            f'<path d="M-14,-16 Q6,8 64,9 Q124,8 146,-20 Q122,-5 64,-5 Q8,-5 -14,-16 Z" fill="{wood}"/>'
-            f'<path d="M-8,-12 Q12,-2 64,-1 Q118,-2 139,-15" fill="none" stroke="#FFFFFF" stroke-opacity=".18"/>'
-            f'<path d="M14,-5 Q18,-28 36,-28 Q53,-28 56,-5 Z" fill="{mix(wood, "#A07A4A", .35)}"/>'
-            f'<path d="M22,-5 Q25,-22 36,-28 M36,-5 V-28 M49,-5 Q47,-22 36,-28" fill="none" stroke="#000" stroke-opacity=".3"/>'
-            f'<circle cx="124" cy="-39" r="4.4" fill="{wood}"/><path d="M124,-35 L122,-10 M124,-28 L133,-22" stroke="{wood}" stroke-width="4" stroke-linecap="round"/>'
-            f'<path d="M136,-44 L126,20" stroke="{wood}" stroke-width="2"/>'
-            + (f'<g opacity="{night:.2f}"><circle cx="8" cy="-24" r="46" fill="url(#lamp)"/><circle cx="8" cy="-24" r="3.6" fill="#FFF1C9"/>'
-               + "".join(f'<rect class="shim" x="{8 - w / 2}" y="{y}" width="{w}" height="2" rx="1" fill="#FFD27A" opacity=".6"/>' for y, w in ((14, 26), (20, 18), (27, 22), (35, 12)))
-               + "</g>" if night else ""))
+# Loops filmed from a 3D scene (chyon23.github.io repo: studio/river.js), one per moment of the day: name -> sun elevation, before noon?
+RIVER = {"night": (-1, None), "predawn": (-.58, True), "dawn": (-.3, True), "sunrise": (.11, True), "morning": (.39, True), "day": (.7, None),
+         "noon": (1, None), "golden": (.27, False), "sunset": (.13, False), "dusk": (-.2, False), "nightfall": (-.52, False)}
 
 
-def river(now=None, wx=None):
-    now = now or datetime.now(DHAKA)
-    W, H, hz = 1200, 330, 160
-    sc = scene(now, wx)
-    p, elev, phase, morning, kind, cover, (c0, c1, c2, far, near), night, day = sc
-    _, lx, _, lc, shine = light_at(sc, now, 44, hz)
-    ink = mix(near, "#05070C", .3)
-    land = (hills(sc, W, hz + 2, hz, .9)
-            + [palm(118, hz + 2, .74, ink, 1, 11), palm(164, hz + 2, .56, ink, .8, 12), palm(70, hz + 2, .6, ink, -.8, 13),
-               palm(872, hz + 2, .66, ink, -1, 14), palm(1068, hz + 2, .78, ink, 1, 15), palm(1112, hz + 2, .55, ink, -.6, 16),
-               hut(984, hz + 2, .72, mix(ink, "#8A6A48", .35 + .2 * day), night), hut(236, hz + 2, .6, mix(ink, "#8A6A48", .3 + .2 * day), night)])
-    glint = c2 if elev > -.9 else "#3A2F7A"
-    body = backdrop(sc, now, W, H, hz, top=44, r=22, stars=60,
-                    clouds=((420, 66, .7), (700, 44, .55), (560, 92, .45), (1000, 58, .6), (290, 40, .5), (850, 88, .45)))
-    body += [f'<g id="land">{"".join(land)}</g>',
-             f'<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{mix(glint, far, .3)}"/><stop offset=".35" stop-color="{mix(c1, near, .3)}"/>'
-             f'<stop offset="1" stop-color="{mix(c0, "#05070C", .45 - .2 * day)}"/></linearGradient>'
-             f'<clipPath id="wc"><rect y="{hz + 2}" width="{W}" height="{H}"/></clipPath><rect y="{hz + 2}" width="{W}" height="{H - hz}" fill="url(#water)"/>',
-             f'<g clip-path="url(#wc)"><use href="#land" transform="translate(0,{2 * hz + 4}) scale(1,-1)" opacity=".38"/>',
-             glade(lx, hz + 6, H - 8, lc, .9 * shine, 36, 170)]
-    rr = random.Random(4)
-    for _ in range(70):  # ripples: short and tight far away, long and loose up close
-        f = rr.random() ** 1.4
-        y, w = hz + 6 + f * (H - hz - 14), 12 + 90 * f * rr.uniform(.5, 1)
-        body.append(f'<rect class="rip" style="animation-delay:-{rr.uniform(0, 6):.1f}s" x="{rr.uniform(-20, W):.0f}" y="{y:.0f}" width="{w:.0f}" '
-                    f'height="{.8 + 1.1 * f:.1f}" rx="1" fill="{glint if rr.random() < .7 else "#05070C"}" opacity="{.16 + .2 * rr.random():.2f}"/>')
-    boat = nouka(night, day)
-    body += [f'</g><g class="boat"><g transform="translate(0,20) scale(1,-.5)" opacity=".28">{boat.partition("<g opacity")[0]}</g>{boat}</g>']
-    body += [grass(8, -10, 120, H + 4, 62, ink, mix(ink, "#F4EFE2", .35 + .5 * day)), grass(12, 1090, 1210, H + 4, 56, ink, mix(ink, "#F4EFE2", .35 + .5 * day))]
-    body += rain_and_fog(kind, W, H) + ["</g>"]
-    style = SCENE_CSS + (".rip{animation:rp 6s ease-in-out infinite alternate}@keyframes rp{to{transform:translateX(26px)}}"
-                         ".boat{transform:translate(520px,250px);animation:bt 90s ease-in-out infinite alternate}@keyframes bt{from{transform:translate(170px,248px)}"
-                         "50%{transform:translate(520px,253px) rotate(.8deg)}to{transform:translate(880px,248px)}}")
-    return svg(W, H, f"A sailing nouka on a river under the {phase} sky in Dhaka", body, style, frame=False)
+def river(now, wx=None):
+    """The filmed loop whose light is closest to the current sky."""
+    _, elev, _, morning = sky_state(now)
+    if weather_kind(wx) in WET:
+        name = "rainnight" if elev < -.4 else "raindusk" if elev < .3 else "rainday"
+    else:
+        name = min((n for n, (_, am) in RIVER.items() if am in (None, morning)), key=lambda n: abs(RIVER[n][0] - elev))
+    return OUT / f"river-{name}.avif"
 
 
 # ---------------------------------------------------------------- static extras
@@ -790,7 +753,11 @@ def selftest():
         xml.dom.minidom.parseString(banner(t, wxs[m // 30 % len(wxs)], days))
         xml.dom.minidom.parseString(mascot(t, days))
         xml.dom.minidom.parseString(skyline(t, wxs[m // 30 % len(wxs)], days))
-        xml.dom.minidom.parseString(river(t, wxs[m // 30 % len(wxs)]))
+    seen = list(dict.fromkeys(river(day0 + timedelta(minutes=m)).stem[6:] for m in range(0, 24 * 60, 15)))
+    assert seen == ["night", "predawn", "dawn", "sunrise", "morning", "day", "noon", "golden", "sunset", "dusk", "nightfall"], seen
+    assert river(day0.replace(hour=12), wxs[4]).stem == "river-rainday" and river(day0, wxs[5]).stem == "river-rainnight"
+    for name in [*RIVER, "rainday", "raindusk", "rainnight"]:
+        assert (OUT / f"river-{name}.avif").exists() and (OUT / f"river-{name}.jpg").exists(), name
     xml.dom.minidom.parseString(divider())
     xml.dom.minidom.parseString(timeline())
     for d in range(len(FINDINGS)):
@@ -1120,7 +1087,9 @@ if __name__ == "__main__":
     (OUT / "finding.svg").write_text(finding(), encoding="utf-8")
     shutil.copyfile(valley_photo(datetime.now(DHAKA)), OUT / "valley.jpg")
     live_wx = wx_now
-    (OUT / "river.svg").write_text(river(wx=live_wx), encoding="utf-8")
+    clip = river(datetime.now(DHAKA), live_wx)
+    shutil.copyfile(clip, OUT / "river.avif")
+    shutil.copyfile(clip.with_suffix(".jpg"), OUT / "river.jpg")
     if live_days:
         (OUT / "skyline.svg").write_text(skyline(wx=live_wx, days=live_days), encoding="utf-8")
     if "--live" in sys.argv:
