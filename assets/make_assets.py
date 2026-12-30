@@ -356,7 +356,7 @@ TOP = {  # what the person in the top banner is working on, phase by phase
 
 def top_scene(now, wx=None):
     """The filmed phase for this moment; the person sleeps from 23:00 until the sky begins to change."""
-    name = river(now, wx).stem.removeprefix("river-")
+    name = moment(now, wx)
     asleep = now.hour >= 23 or now.hour < 12
     return {"night": "night" if asleep else "evening", "rainnight": "rainsleep" if asleep else "rainnight"}.get(name, name)
 
@@ -505,20 +505,18 @@ def traffic(base, night):
             for c, off in [(T["cyan"], 0), (T["amber"], 50)]]
 
 
-# ---------------------------------------------------------------- river footer (live)
-# Loops filmed from a 3D scene (chyon23.github.io repo: studio/river.js), one per moment of the day: name -> sun elevation, before noon?
-RIVER = {"night": (-1, None), "predawn": (-.58, True), "dawn": (-.3, True), "sunrise": (.11, True), "morning": (.39, True), "day": (.7, None),
+# ---------------------------------------------------------------- moments of the day
+# Each scene was filmed at one of these: name -> sun elevation, before noon?
+MOMENTS = {"night": (-1, None), "predawn": (-.58, True), "dawn": (-.3, True), "sunrise": (.11, True), "morning": (.39, True), "day": (.7, None),
          "noon": (1, None), "golden": (.27, False), "sunset": (.13, False), "dusk": (-.2, False), "nightfall": (-.52, False)}
 
 
-def river(now, wx=None):
-    """The filmed loop whose light is closest to the current sky."""
+def moment(now, wx=None):
+    """The moment whose light is closest to the current sky."""
     _, elev, _, morning = sky_state(now)
     if weather_kind(wx) in WET:
-        name = "rainnight" if elev < -.4 else "raindusk" if elev < .3 else "rainday"
-    else:
-        name = min((n for n, (_, am) in RIVER.items() if am in (None, morning)), key=lambda n: abs(RIVER[n][0] - elev))
-    return OUT / f"river-{name}.avif"
+        return "rainnight" if elev < -.4 else "raindusk" if elev < .3 else "rainday"
+    return min((n for n, (_, am) in MOMENTS.items() if am in (None, morning)), key=lambda n: abs(MOMENTS[n][0] - elev))
 
 
 # ---------------------------------------------------------------- static extras
@@ -628,16 +626,14 @@ def selftest():
         xml.dom.minidom.parseString(banner(t, wxs[m // 30 % len(wxs)], ("wide", "phone", "still")[m // 30 % 3]))
         xml.dom.minidom.parseString(mascot(t, days))
         xml.dom.minidom.parseString(skyline(t, wxs[m // 30 % len(wxs)], days))
-    seen = list(dict.fromkeys(river(day0 + timedelta(minutes=m)).stem[6:] for m in range(0, 24 * 60, 15)))
+    seen = list(dict.fromkeys(moment(day0 + timedelta(minutes=m)) for m in range(0, 24 * 60, 15)))
     assert seen == ["night", "predawn", "dawn", "sunrise", "morning", "day", "noon", "golden", "sunset", "dusk", "nightfall"], seen
-    assert river(day0.replace(hour=12), wxs[4]).stem == "river-rainday" and river(day0, wxs[5]).stem == "river-rainnight"
+    assert moment(day0.replace(hour=12), wxs[4]) == "rainday" and moment(day0, wxs[5]) == "rainnight"
     top = list(dict.fromkeys(top_scene(day0 + timedelta(minutes=m)) for m in range(0, 24 * 60, 15)))
     assert top == ["night", "predawn", "dawn", "sunrise", "morning", "day", "noon", "golden", "sunset", "dusk", "nightfall", "evening"], top
     assert top_scene(day0.replace(hour=2), wxs[4]) == "rainsleep" and top_scene(day0.replace(hour=21), wxs[4]) == "rainnight"
     for name in TOP:
         assert all((OUT / f).exists() for f in (f"top-{name}.avif", f"top-phone-{name}.avif", f"top-{name}.jpg")), name
-    for name in [*RIVER, "rainday", "raindusk", "rainnight"]:
-        assert (OUT / f"river-{name}.avif").exists() and (OUT / f"river-{name}.jpg").exists(), name
     xml.dom.minidom.parseString(divider())
     xml.dom.minidom.parseString(timeline())
     xml.dom.minidom.parseString(timeline(phone=True))
@@ -969,12 +965,8 @@ if __name__ == "__main__":
     (OUT / "mascot.svg").write_text(mascot(days=live_days), encoding="utf-8")
     (OUT / "finding.svg").write_text(finding(), encoding="utf-8")
     shutil.copyfile(valley_photo(datetime.now(DHAKA)), OUT / "valley.jpg")
-    live_wx = wx_now
-    clip = river(datetime.now(DHAKA), live_wx)
-    shutil.copyfile(clip, OUT / "river.avif")
-    shutil.copyfile(clip.with_suffix(".jpg"), OUT / "river.jpg")
     if live_days:
-        (OUT / "skyline.svg").write_text(skyline(wx=live_wx, days=live_days), encoding="utf-8")
+        (OUT / "skyline.svg").write_text(skyline(wx=wx_now, days=live_days), encoding="utf-8")
     if "--live" in sys.argv:
         sys.exit()
     days = contributions()
