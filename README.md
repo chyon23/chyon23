@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner.svg?sanitize=true" width="100%" alt="Original artwork: a palm-lined riverbank under the current Dhaka sky, with a neon sleep hypnogram">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner-still.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner-phone.svg"><img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/banner.svg" width="100%" alt="A riverbank in Bangladesh under the current Dhaka sky. By day a person codes on a laptop and one of my projects builds itself in the sky; at night they sleep and a wristband turns movement and heart rate into sleep stages. Signals, code and names are illustrative."></picture>
 
 <h2 align="center">Hi, I'm Chyon Adhikary</h2>
 

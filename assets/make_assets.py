@@ -4,6 +4,7 @@
   python assets/make_assets.py --live     only the live sky: banner, mascot, finding (used by the workflow)
   python assets/make_assets.py --selftest check the sky logic
 """
+import base64
 import json
 import math
 import random
@@ -22,10 +23,6 @@ T = dict(bg="#0B0D14", panel="#121624", panel2="#181D2E", ink="#ECEAF4", muted="
 SANS = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace"
 NO_MOTION = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
-
-# Stylised night of sleep: (minutes, stage). 0=Wake 1=REM 2=Light 3=Deep. Illustrative, not data.
-NIGHT = [(12,0),(18,2),(34,3),(16,2),(10,1),(8,2),(30,3),(20,2),(18,1),(4,0),(26,2),(14,3),
-         (22,2),(26,1),(30,2),(6,0),(24,2),(32,1),(22,2),(10,0)]
 
 
 def text(x, y, s, size=14, font=SANS, color="ink", anchor="start", weight=400, cls=""):
@@ -204,16 +201,6 @@ def weather_kind(wx):
     return "overcast" if wx["cover"] >= 80 else "partly cloudy" if wx["cover"] >= 25 else "clear"
 
 
-def stage_at(frac):
-    total = sum(m for m, _ in NIGHT)
-    acc = 0
-    for m, s in NIGHT:
-        acc += m
-        if acc >= frac * total:
-            return s
-    return NIGHT[-1][1]
-
-
 # ---- landscape kit shared by the banner, the city and the river. No blur filters: soft light is radial gradients,
 # so the looping animations stay cheap, and horizontal lines keep their glow (a filter drops zero-height shapes).
 WET = ("rain", "drizzle", "thunderstorm")
@@ -241,24 +228,6 @@ def treeline(seed, W, H, y, size):
     return d + f" V{H} Z"
 
 
-def palm(x, y, s, color, lean=1, seed=0):
-    """Coconut palm: tapered leaning trunk; each frond is a rib plus a dashed stroke that reads as leaflets."""
-    r = random.Random(seed)
-    tx, ty = x + 26 * s * lean, y - 104 * s
-    out = [f'<path d="M{x - 3.4 * s:.1f},{y} Q{x + 2 * s * lean - 2 * s:.1f},{y - 60 * s:.1f} {tx - 1.3 * s:.1f},{ty:.1f} '
-           f'L{tx + 1.3 * s:.1f},{ty:.1f} Q{x + 6 * s * lean + 2 * s:.1f},{y - 58 * s:.1f} {x + 3.4 * s:.1f},{y} Z" fill="{color}"/>',
-           f'<g fill="none" stroke="{color}" class="sway" style="transform-origin:{tx:.0f}px {ty:.0f}px;animation-delay:-{r.uniform(0, 5):.1f}s">']
-    for a in (-172, -148, -120, -92, -62, -34, -8, 22, 160):
-        a = math.radians(a + r.uniform(-7, 7))
-        L = s * r.uniform(42, 54)
-        ex, ey = L * math.cos(a), L * math.sin(a) + .5 * L  # tips droop
-        d = f"M{tx:.1f},{ty:.1f} q{ex * .5:.1f},{L * math.sin(a) * .95 - 5 * s:.1f} {ex:.1f},{ey:.1f}"
-        out.append(f'<path d="{d}" stroke-width="{1.5 * s:.1f}"/>'
-                   f'<path d="{d}" stroke-width="{7.5 * s:.1f}" stroke-dasharray="{1.2 * s:.1f} {.8 * s:.1f}" stroke-opacity=".8"/>'
-                   f'<path d="{d}" stroke-width="{12 * s:.1f}" stroke-dasharray="0 {L * .22:.1f}{f" {1.1 * s:.1f} {1.1 * s:.1f}" * 11} 999" stroke-opacity=".75"/>')
-    return "".join(out) + "</g>"
-
-
 def cloud(cx, cy, s, seed):
     """Flat-based cumulus: one outline of arcs, lit from above, with a smaller bright crown inside."""
     r = random.Random(seed)
@@ -273,27 +242,6 @@ def cloud(cx, cy, s, seed):
             d += f" A{rad:.1f},{rad:.1f} 0 0 1 {cx + xs[i] * s * k:.1f},{cy + dy + ys[i] * s * k:.1f}"
         return d + " Z"
     return f'<path d="{outline(1, 0)}" fill="url(#cl)"/><path d="{outline(.66, -9 * s)}" fill="url(#cl)" opacity=".8"/>'
-
-
-def hut(x, y, s, wall, night):
-    """Village hut with the curved do-chala roof of Bengal; its window is lit after dark."""
-    win = mix("#2A2F45", "#FFD27A", night)
-    return (f'<g transform="translate({x},{y}) scale({s})">'
-            + (f'<circle cx="16" cy="-13" r="46" fill="url(#lamp)" opacity="{night:.2f}"/>' if night else "")
-            + f'<rect x="-24" y="-26" width="56" height="26" fill="{mix(wall, "#000000", .25)}"/>'
-            f'<path d="M-36,-20 Q-30,-44 4,-48 Q38,-44 44,-20 Q4,-32 -36,-20 Z" fill="{wall}"/>'
-            f'<rect x="10" y="-19" width="11" height="9" fill="{win}"/><rect x="-10" y="-20" width="10" height="20" fill="#000" opacity=".35"/></g>')
-
-
-def grass(seed, x0, x1, y, h, stem, plume):
-    """Kash grass: a few clumps that sway together."""
-    r = random.Random(seed)
-    out = []
-    for _ in range(int((x1 - x0) / 7)):
-        x, k, l = r.uniform(x0, x1), h * r.uniform(.55, 1.15), r.uniform(2, 12)
-        out.append(f'<path d="M{x:.0f},{y} q{l * .2:.1f},{-k * .6:.0f} {l:.0f},{-k:.0f}" stroke="{stem}" stroke-width="1.3"/>'
-                   f'<path d="M{x + l * .75:.1f},{y - k * .82:.1f} q{l * .2:.1f},{-k * .16:.1f} {l * .55:.1f},{-k * .32:.1f}" stroke="{plume}" stroke-width="3" stroke-opacity=".75"/>')
-    return f'<g class="sway" style="transform-origin:{(x0 + x1) / 2:.0f}px {y}px" fill="none" stroke-linecap="round">' + "".join(out) + "</g>"
 
 
 def light_at(sc, now, top, hz):
@@ -391,21 +339,6 @@ def rain_and_fog(kind, W, H):
     return out
 
 
-def glade(x, y0, y1, color, op, w0, w1, seed=2):
-    """Broken light on water under the sun or moon, widening toward the viewer."""
-    r = random.Random(seed)
-    out = [f'<g fill="{color}" opacity="{op:.2f}">']
-    y = y0
-    while y < y1:
-        f = (y - y0) / (y1 - y0)
-        for _ in range(2):
-            w = (w0 + (w1 - w0) * f) * r.uniform(.25, 1)
-            out.append(f'<rect class="shim" style="animation-delay:-{r.uniform(0, 3):.1f}s" x="{x - w / 2 + r.uniform(-.35, .35) * (w0 + (w1 - w0) * f):.0f}" '
-                       f'y="{y:.1f}" width="{w:.0f}" height="{1.2 + 1.6 * f:.1f}" rx="1" opacity="{r.uniform(.35, .95) * (1 - .55 * f):.2f}"/>')
-        y += 3.5 + 5 * f
-    return "".join(out) + "</g>"
-
-
 SCENE_CSS = (".tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}"
              ".drift{animation:dr 60s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(36px)}}"
              ".sway{animation:sw 6s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}"
@@ -414,99 +347,38 @@ SCENE_CSS = (".tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opaci
              ".flash{opacity:0;animation:fl 9s infinite}@keyframes fl{0%,90%,94%,100%{opacity:0}91%,93%{opacity:.5}}")
 
 
-def banner(now=None, wx=None, days=None):
+TOP = {  # what the person in the top banner is working on, phase by phase
+    "predawn": "TCSeq-Net", "dawn": "TCSeq-Net", "sunrise": "chyon23.github.io", "morning": "Starbase Attendance", "day": "MIS Platform",
+    "noon": "MIS Platform", "golden": "Starbase Attendance", "sunset": "MIS Platform", "dusk": "This live profile", "nightfall": "TCSeq-Net",
+    "evening": "Hidden Laws", "night": "TCSeq-Net",
+    "rainday": "This live profile", "raindusk": "This live profile", "rainnight": "This live profile", "rainsleep": "TCSeq-Net"}
+
+
+def top_scene(now, wx=None):
+    """The filmed phase for this moment; the person sleeps from 23:00 until the sky begins to change."""
+    name = river(now, wx).stem.removeprefix("river-")
+    asleep = now.hour >= 23 or now.hour < 12
+    return {"night": "night" if asleep else "evening", "rainnight": "rainsleep" if asleep else "rainnight"}.get(name, name)
+
+
+def banner(now=None, wx=None, layout="wide"):
+    """The filmed scene with the live words on top. layout: wide, phone (taller, bigger text) or still (no motion)."""
     now = now or datetime.now(DHAKA)
-    W, H, hz = 1200, 420, 318
-    sc = scene(now, wx)
-    p, elev, phase, morning, kind, cover, (_, c1, c2, far, near), night, day = sc
-    body = backdrop(sc, now, W, H, hz, clouds=((700, 96, 1), (1060, 70, .8), (470, 62, .6), (880, 150, .7), (1150, 165, .75),
-                                               (610, 160, .5), (330, 140, .55), (780, 40, .5)))
-    if night and days:  # constellation: one star per day with contributions, streaks joined by lines
-        body.append(f'<g opacity="{night * (1 - .6 * cover if kind else 1):.2f}">')
-        dates, pos = list(days), {}
-        for i, d in enumerate(dates):
-            if days[d]:
-                pos[d] = (60 + i * 1080 / (len(dates) - 1), random.Random(d.toordinal()).uniform(48, 200))
-        for d, (x, y) in pos.items():
-            if nxt := pos.get(d + timedelta(1)):
-                body.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{nxt[0]:.1f}" y2="{nxt[1]:.1f}" stroke="{T["violet"]}" stroke-opacity=".55"/>')
-        top_day = max(days, key=days.get)
-        for d, (x, y) in pos.items():
-            r, col = 1.4 + math.sqrt(min(days[d], 30)) * .5, T["cyan"] if d == top_day else "#FFFFFF"
-            body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 2.8:.1f}" fill="{col}" opacity=".16"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{col}"/>')
-        body.append('<linearGradient id="trail"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
-                    '<line class="shoot" x2="90" y2="28" stroke="url(#trail)" stroke-width="2" stroke-linecap="round"/></g>')
-    body += hills(sc, W, H, hz)
-    if phase in ("sunrise", "morning") and kind not in WET + ("fog",):
-        body.append(f'<g class="birds" stroke="{mix("#1E1B2E", "#1E3A54", day)}" stroke-width="1.8" fill="none" stroke-linecap="round">'
-                    '<path d="M0,0 q7,-7 14,0 q7,-7 14,0"/><path d="M34,-14 q6,-6 12,0 q6,-6 12,0"/><path d="M22,14 q5,-5 10,0 q5,-5 10,0"/></g>')
-    # a strip of river between the far bank and ours
-    lk, lx, _, lc, shine = light_at(sc, now, 78, hz)
-    body += [f'<linearGradient id="wtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mix(c2 if elev > -.9 else "#2A2160", far, .25)}"/>'
-             f'<stop offset="1" stop-color="{mix(c1, near, .45)}"/></linearGradient><rect y="{hz + 2}" width="{W}" height="44" fill="url(#wtr)"/>',
-             glade(lx, hz + 5, hz + 44, lc, .85 * shine, 60, 150)]
-    # hypnogram: a line of light with REM in pink
-    x0, y0, w, h = 60, 178, 1080, 102
-    lvl = lambda s: y0 + s * h / 3
-    total = sum(m for m, _ in NIGHT)
-    x, pts, rem = x0, [], []
-    for m, s in NIGHT:
-        x2 = x + m * w / total
-        pts += [(x, lvl(s)), (x2, lvl(s))]
-        if s == 1:
-            rem.append((x, x2, lvl(s)))
-        x = x2
-    d = "M" + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts)
-    line = mix(T["violet"], "#FFFFFF", day * .85)
-    body.append(f'<linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{line}" stop-opacity=".13"/><stop offset="1" stop-color="{line}" stop-opacity="0"/></linearGradient>'
-                f'<path class="rem" d="{d} V{y0 + h + 34} H{x0} Z" fill="url(#under)"/>')
-    for sw, op in ((9, .12), (5, .22), (2, 1)):
-        body.append(f'<path class="line" pathLength="1" d="{d}" fill="none" stroke="{line}" stroke-width="{sw}" stroke-opacity="{op}" stroke-linejoin="round"/>')
-    for a, b, y in rem:
-        body.append(f'<g class="rem" fill="{T["pink"]}"><rect x="{a:.1f}" y="{y - 7}" width="{b - a:.1f}" height="14" rx="7" opacity=".2"/>'
-                    f'<rect x="{a:.1f}" y="{y - 2.2}" width="{b - a:.1f}" height="4.4" rx="2.2"/></g>')
-    t = now.hour + now.minute / 60
-    frac = ((t - 23) % 24) / 8
-    if frac <= 1:  # night: mark where "now" falls on the 23:00 → 07:00 axis
-        nx, ny = x0 + frac * w, lvl(stage_at(frac))
-        body += [f'<circle class="pulse" cx="{nx:.1f}" cy="{ny}" r="9" fill="{T["cyan"]}" opacity=".35"/>',
-                 f'<circle cx="{nx:.1f}" cy="{ny}" r="4.5" fill="{T["cyan"]}"/>', text(nx, ny - 16, f"now {now:%H:%M}", 12, MONO, "cyan", "middle")]
-    # our bank: palms frame the view, a hut on the right, kash grass at the water's edge
-    ink = mix(near, "#05070C", .35)
-    plume = mix(mix(near, "#C9C1EA", .45), "#F4EFE2", max(day, .55 * (1 + min(elev, 0))))
-    body += [f'<path d="{treeline(3, W, H, 372, 7)}" fill="{near}"/>',
-             grass(1, 250, 430, 376, 40, ink, plume), grass(5, 745, 900, 376, 34, ink, plume),
-             palm(96, 380, 1.18, ink, 1, 1), palm(58, 384, .86, ink, -.7, 2), palm(188, 380, .7, ink, .9, 3),
-             palm(1108, 380, 1.08, ink, -1, 4), palm(1160, 384, .8, ink, .5, 5), hut(1018, 380, 1.05, mix(ink, "#8A6A48", .35 + .2 * day), night),
-             f'<rect y="374" width="{W}" height="{H - 374}" fill="{near}"/>']
-    body += rain_and_fog(kind, W, 372)
-    date_label, season = bangla_label(now.date())
-    if season == 5:  # spring (Boshonto): a few drifting petals
-        pr = random.Random(3)
-        for _ in range(14):
-            body.append(f'<ellipse class="petal" style="animation-delay:-{pr.uniform(0, 12):.1f}s" cx="{pr.uniform(0, W):.0f}" '
-                        f'cy="-10" rx="5" ry="3" fill="{T["pink"]}" opacity=".8"/>')
-    label = mix(T["violet"], "#FFFFFF", max(day, 1 + min(elev, 0)))
-    wx_txt = f" · {kind}" if kind else ""
-    body += [text(48, 52, f"~/{USER}", 14, MONO, label, weight=600), text(48, 76, date_label, 14, MONO, label),
-             text(48, 402, "data science · machine learning · wearable sensing · software", 13, MONO, LABEL),
-             text(1152, 402, f"Dhaka {now:%H:%M} · {phase}{wx_txt}", 13, MONO, LABEL, "end")]
-    if night and days:
-        body.append(text(1152, 28, "stars: days I pushed code", 12, MONO, "muted", "end"))
-    body.append("</g>")
-    style = SCENE_CSS + (
-        ".line{stroke-dasharray:1;stroke-dashoffset:0;animation:d 3s ease-out both}@keyframes d{from{stroke-dashoffset:1}}"
-        ".rem{animation:f 1s ease-out 2.6s both}@keyframes f{from{opacity:0}}"
-        ".shoot{opacity:0;animation:sh 11s linear 3s infinite}"
-        "@keyframes sh{0%{opacity:0;transform:translate(180px,40px)}1%{opacity:1}"
-        "7%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}"
-        ".birds{transform:translate(560px,130px);animation:bd 46s linear infinite}@keyframes bd{from{transform:translate(-80px,170px)}"
-        "to{transform:translate(1280px,110px)}}"
-        ".pulse{transform-box:fill-box;transform-origin:center;animation:pl 2s ease-out infinite}"
-        "@keyframes pl{from{transform:scale(.6);opacity:.6}to{transform:scale(1.8);opacity:0}}"
-        ".petal{animation:pt 12s linear infinite}@keyframes pt{to{transform:translate(-120px,440px) rotate(540deg)}}")
-    return svg(W, H, f"Original artwork: a riverbank under the sky of Dhaka at {now:%H:%M} ({phase}{wx_txt}), with a neon sleep hypnogram",
-               body, style, frame=False)
+    name, (_, _, phase, _), kind = top_scene(now, wx), sky_state(now), weather_kind(wx)
+    file, mime = {"wide": (f"top-{name}.avif", "avif"), "phone": (f"top-phone-{name}.avif", "avif"), "still": (f"top-{name}.jpg", "jpeg")}[layout]
+    film = base64.b64encode((OUT / file).read_bytes()).decode()  # inside the file: an SVG shown as a picture cannot load anything else
+    clock = f"Dhaka {now:%H:%M} · {phase}" + (f" · {kind}" if kind else "")
+    W, H = (760, 560) if layout == "phone" else (1600, 560)
+    say = lambda x, y, s, size, color="#FFFFFF", anchor="start", weight=400: text(x, y, s, size, MONO, color, anchor, weight, "live")
+    if layout == "phone":
+        words = [say(24, 44, f"~/{USER}", 30, weight=700), say(24, 82, TOP[name], 27, "#FDE68A", weight=700),
+                 say(736, 44, clock.replace("Dhaka ", ""), 25, anchor="end")]
+    else:
+        words = [say(64, 68, f"~/{USER}", 27, weight=700), say(64, 102, bangla_label(now.date())[0], 20, "#E7EAF2"),
+                 say(64, 142, TOP[name], 23, "#FDE68A", weight=700), say(1536, 530, clock, 21, anchor="end")]
+    return svg(W, H, f"A riverbank in Bangladesh under the sky of Dhaka at {now:%H:%M} ({phase}); a person by the water, today's hour spent on {TOP[name]}",
+               [f'<rect width="{W}" height="{H}" fill="{T["bg"]}"/><image width="{W}" height="{H}" href="data:image/{mime};base64,{film}"/>', *words],
+               ".live{paint-order:stroke;stroke:#070A1E;stroke-opacity:.55;stroke-width:4px;stroke-linejoin:round}", frame=False)
 
 
 # ---- finding of the day (real results from the TCSeq-Net manuscript)
@@ -750,12 +622,17 @@ def selftest():
                     [(0, 0, 20000), (3, 95, 9000), (45, 100, 500), (63, 100, 4000), (95, 100, 3000), (2, 40, 1500)]]
     for m in range(0, 24 * 60, 30):
         t = day0 + timedelta(minutes=m)
-        xml.dom.minidom.parseString(banner(t, wxs[m // 30 % len(wxs)], days))
+        xml.dom.minidom.parseString(banner(t, wxs[m // 30 % len(wxs)], ("wide", "phone", "still")[m // 30 % 3]))
         xml.dom.minidom.parseString(mascot(t, days))
         xml.dom.minidom.parseString(skyline(t, wxs[m // 30 % len(wxs)], days))
     seen = list(dict.fromkeys(river(day0 + timedelta(minutes=m)).stem[6:] for m in range(0, 24 * 60, 15)))
     assert seen == ["night", "predawn", "dawn", "sunrise", "morning", "day", "noon", "golden", "sunset", "dusk", "nightfall"], seen
     assert river(day0.replace(hour=12), wxs[4]).stem == "river-rainday" and river(day0, wxs[5]).stem == "river-rainnight"
+    top = list(dict.fromkeys(top_scene(day0 + timedelta(minutes=m)) for m in range(0, 24 * 60, 15)))
+    assert top == ["night", "predawn", "dawn", "sunrise", "morning", "day", "noon", "golden", "sunset", "dusk", "nightfall", "evening"], top
+    assert top_scene(day0.replace(hour=2), wxs[4]) == "rainsleep" and top_scene(day0.replace(hour=21), wxs[4]) == "rainnight"
+    for name in TOP:
+        assert all((OUT / f).exists() for f in (f"top-{name}.avif", f"top-phone-{name}.avif", f"top-{name}.jpg")), name
     for name in [*RIVER, "rainday", "raindusk", "rainnight"]:
         assert (OUT / f"river-{name}.avif").exists() and (OUT / f"river-{name}.jpg").exists(), name
     xml.dom.minidom.parseString(divider())
@@ -1079,10 +956,12 @@ if __name__ == "__main__":
         sys.exit()
     try:
         live_days = contributions()
-    except Exception as e:  # the sky still draws without the constellation
+    except Exception as e:  # the sky still draws without them
         print("contributions unavailable:", e)
         live_days = None
-    (OUT / "banner.svg").write_text(banner(wx=(wx_now := weather()), days=live_days), encoding="utf-8")
+    wx_now = weather()
+    for layout, file in (("wide", "banner"), ("phone", "banner-phone"), ("still", "banner-still")):
+        (OUT / f"{file}.svg").write_text(banner(wx=wx_now, layout=layout), encoding="utf-8")
     (OUT / "mascot.svg").write_text(mascot(days=live_days), encoding="utf-8")
     (OUT / "finding.svg").write_text(finding(), encoding="utf-8")
     shutil.copyfile(valley_photo(datetime.now(DHAKA)), OUT / "valley.jpg")
