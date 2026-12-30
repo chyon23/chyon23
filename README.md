@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#the-city-in-3d">3D city</a> ·
+  <a href="#a-year-on-the-river-in-3d">3D river</a> ·
   <a href="#research">Research</a> ·
   <a href="#selected-work">Selected work</a> ·
   <a href="#stats">Stats</a> ·
@@ -33,11 +33,11 @@
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## The city in 3D
+## A year on the river, in 3D
 
-<a href="https://chyon23.github.io"><img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/city.jpg" width="100%" alt="A 3D city seen across a river at the current hour in Dhaka: rows of small houses in front, towers behind, a boat on the water and a neon sleep chart in the sky. Click to open the 3D site."></a>
+<a href="https://chyon23.github.io"><img src="https://raw.githubusercontent.com/chyon23/chyon23/sky/valley.jpg" width="100%" alt="A 3D river valley at the current time of day in Dhaka: rows of water lily leaves, thatched stilt houses, hills, a sailing boat and a bar chart made of small lights in the sky. Click to open the 3D site."></a>
 
-<p align="center"><a href="https://chyon23.github.io"><b>Walk through the city in 3D →</b></a><br><sub>The front rows are my last year on GitHub: one building per day, taller and brighter on busier days. The skyline behind is scenery.</sub></p>
+<p align="center"><a href="https://chyon23.github.io"><b>Travel down the river in 3D →</b></a><br><sub>Every leaf is one day of my last year on GitHub, and a flower opens on the days I contributed. The chart in the sky counts my last 30 days.</sub></p>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
