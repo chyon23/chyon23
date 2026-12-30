@@ -29,7 +29,7 @@
 
 <br clear="right">
 
-<img src="assets/timeline.svg" width="100%" alt="Journey: BSc in CSE at AIUB; TCSeq-Net thesis; intern at Datasys Limited, Sep 2026 to Jan 2027; now MIS Platform pilots">
+<picture><source media="(max-width: 640px)" srcset="assets/timeline-phone.svg"><img src="assets/timeline.svg" width="100%" alt="Journey: BSc in CSE at AIUB; TCSeq-Net thesis; intern at Datasys Limited, Sep 2026 to Jan 2027; now MIS Platform pilots"></picture>
 
 <img src="assets/divider.svg" width="100%" alt="">
 

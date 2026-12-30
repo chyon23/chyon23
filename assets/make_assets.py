@@ -535,24 +535,27 @@ def divider():
         f'<path d="{glyph}" fill="none" stroke="url(#edge)" stroke-width="2" filter="url(#glow)"/>'], frame=False)
 
 
-def timeline():
-    W, H = 1200, 210
+def timeline(phone=False):
+    """Four steps in a row, or stacked with larger text for phones."""
+    W, H = (400, 412) if phone else (1200, 210)
     nodes = [("Degree", "BSc in CSE, AIUB", "focus on data science"),
              ("Research", "TCSeq-Net thesis", "wearable sleep staging"),
              ("Sep 2026 – Jan 2027", "Intern, Datasys Limited", "QA and operations, Dhaka"),
              ("Now", "MIS Platform", "moving to customer pilots")]
-    body = [text(40, 40, "Journey", 13, MONO, "violet"),
-            '<rect x="150" y="103" width="900" height="2" fill="url(#edge)"/>']
+    label = text(24, 36, "Journey", 16, MONO, "violet") if phone else text(40, 40, "Journey", 13, MONO, "violet")
+    line = '<rect x="35" y="76" width="2" height="258" fill="url(#edge)"/>' if phone else '<rect x="150" y="103" width="900" height="2" fill="url(#edge)"/>'
+    body = [label, line]
     for i, (k, t_, s) in enumerate(nodes):
-        x = 150 + i * 300
+        x, y = (36, 76 + i * 86) if phone else (150 + i * 300, 104)
         last = i == len(nodes) - 1
         if last:
-            body.append(f'<circle class="pulse" cx="{x}" cy="104" r="14" fill="{T["cyan"]}" opacity=".35"/>')
-        body += [f'<circle cx="{x}" cy="104" r="8" fill="{T["cyan"] if last else T["bg"]}" stroke="{T["cyan"] if last else T["violet"]}" '
-                 f'stroke-width="2.5" filter="url(#glow)"/>',
-                 text(x, 80, k, 12, MONO, "cyan" if last else "muted", "middle"),
-                 text(x, 140, t_, 17, anchor="middle", weight=700),
-                 text(x, 162, s, 13, color="muted", anchor="middle")]
+            body.append(f'<circle class="pulse" cx="{x}" cy="{y}" r="14" fill="{T["cyan"]}" opacity=".35"/>')
+        body.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{T["cyan"] if last else T["bg"]}" stroke="{T["cyan"] if last else T["violet"]}" '
+                    f'stroke-width="2.5" filter="url(#glow)"/>')
+        tone = "cyan" if last else "muted"
+        body += ([text(64, y + 5, k, 15, MONO, tone), text(64, y + 29, t_, 20, weight=700), text(64, y + 51, s, 16, color="muted")] if phone else
+                 [text(x, 80, k, 12, MONO, tone, "middle"), text(x, 140, t_, 17, anchor="middle", weight=700),
+                  text(x, 162, s, 13, color="muted", anchor="middle")])
     style = (".pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.2s ease-out infinite}"
              "@keyframes pl{from{transform:scale(.6);opacity:.6}to{transform:scale(1.7);opacity:0}}")
     return svg(W, H, "Journey: BSc in CSE at AIUB; TCSeq-Net thesis; intern at Datasys Limited, Sep 2026 to Jan 2027; "
@@ -637,6 +640,7 @@ def selftest():
         assert (OUT / f"river-{name}.avif").exists() and (OUT / f"river-{name}.jpg").exists(), name
     xml.dom.minidom.parseString(divider())
     xml.dom.minidom.parseString(timeline())
+    xml.dom.minidom.parseString(timeline(phone=True))
     for d in range(len(FINDINGS)):
         xml.dom.minidom.parseString(finding(day0 + timedelta(d)))
     print("selftest ok")
@@ -976,7 +980,7 @@ if __name__ == "__main__":
     days = contributions()
     langs, repos = languages_data()
     assert langs, "no language data from GitHub API"
-    assets = {"divider": divider(), "timeline": timeline(), "tools": tools(), "typing": typing(), "moon": moon(), "card-tcseqnet": research(),
+    assets = {"divider": divider(), "timeline": timeline(), "timeline-phone": timeline(phone=True), "tools": tools(), "typing": typing(), "moon": moon(), "card-tcseqnet": research(),
               "stats": stats_card(days, repos, langs), "languages": languages_card(langs), "activity": activity(days)}
     need = max(project(600, **c)[1] for c in PROJECTS.values()) + 84  # equal heights for the pair
     assets.update({name: project(need, **c)[0] for name, c in PROJECTS.items()})
