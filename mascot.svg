@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="A sleeping moon, original mascot">
+<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8D93A8"/></marker><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>.bob{animation:bob 3.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(5px)}}.z{animation:z 2.7s ease-in infinite}@keyframes z{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<circle cx="130" cy="130" r="124" fill="#121624" stroke="#262C40"/>
+<circle cx="152" cy="97" r="1.4" fill="#fff" opacity=".6"/>
+<circle cx="210" cy="97" r="1.5" fill="#fff" opacity=".6"/>
+<circle cx="45" cy="72" r="1.5" fill="#fff" opacity=".6"/>
+<circle cx="157" cy="111" r="0.7" fill="#fff" opacity=".6"/>
+<circle cx="124" cy="52" r="1.1" fill="#fff" opacity=".6"/>
+<circle cx="143" cy="31" r="0.8" fill="#fff" opacity=".6"/>
+<circle cx="90" cy="112" r="1.4" fill="#fff" opacity=".6"/>
+<circle cx="69" cy="102" r="0.7" fill="#fff" opacity=".6"/>
+<circle cx="151" cy="41" r="0.6" fill="#fff" opacity=".6"/>
+<circle cx="197" cy="49" r="0.8" fill="#fff" opacity=".6"/>
+<circle cx="217" cy="109" r="0.9" fill="#fff" opacity=".6"/>
+<circle cx="213" cy="79" r="1.3" fill="#fff" opacity=".6"/>
+<circle cx="77" cy="115" r="1.3" fill="#fff" opacity=".6"/>
+<circle cx="214" cy="110" r="0.9" fill="#fff" opacity=".6"/>
+<circle cx="105" cy="45" r="0.7" fill="#fff" opacity=".6"/>
+<circle cx="52" cy="57" r="1.2" fill="#fff" opacity=".6"/>
+<circle cx="41" cy="91" r="0.9" fill="#fff" opacity=".6"/>
+<circle cx="96" cy="104" r="1.1" fill="#fff" opacity=".6"/>
+<g class="bob">
+<circle cx="122" cy="146" r="78" fill="#A78BFA" opacity=".25" filter="url(#glow)"/>
+<circle cx="122" cy="146" r="68" fill="#EDE9FE"/>
+<circle cx="92" cy="114" r="9" fill="#DDD6FE"/><circle cx="152" cy="182" r="7" fill="#DDD6FE"/><circle cx="160" cy="118" r="4" fill="#DDD6FE"/>
+<path d="M94,146 q11,9 22,0 M130,146 q11,9 22,0" stroke="#3B2F63" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<ellipse cx="92" cy="166" rx="9" ry="5" fill="#F472B6" opacity=".55"/><ellipse cx="154" cy="166" rx="9" ry="5" fill="#F472B6" opacity=".55"/>
+<path d="M116,172 q7,5 14,0" stroke="#3B2F63" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</g>
+<g class="z" style="animation-delay:0.0s"><text x="188" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#67E8F9" text-anchor="start">z</text></g>
+<g class="z" style="animation-delay:0.9s"><text x="204" y="74" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#67E8F9" text-anchor="start">Z</text></g>
+<g class="z" style="animation-delay:1.8s"><text x="222" y="48" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#67E8F9" text-anchor="start">Z</text></g>
+</svg>
